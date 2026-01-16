@@ -175,8 +175,11 @@ class UVSphereNode extends GeometryNode {
     Map<String, dynamic> inputs,
     EvaluationContext context,
   ) async {
-    // Stub
-    return GeoMesh.cube();
+    final segments = (inputs['segments'] as num?)?.toInt() ?? 32;
+    final rings = (inputs['rings'] as num?)?.toInt() ?? 16;
+    final radius = (inputs['radius'] as num?)?.toDouble() ?? 1.0;
+
+    return GeoMesh.uvSphere(segments: segments, rings: rings, radius: radius);
   }
 }
 

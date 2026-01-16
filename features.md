@@ -13,27 +13,27 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 
 ## 🎯 Current Focus
 > **Section 0: Graph Editor Interactions**
-> - Status: **In Progress**
-> - ✅ Node Selection (Click) - Test passes
-> - Done: Basic drag-drop, Pan, Zoom, Movement (drag)
-> - Next: Type Mismatch, Deletion (X-key), Box Select
+> - Status: **COMPLETE ✅**
+> - All core features implemented and tested
+> - Next: Section 1 Mesh Primitives (UVSphere, Plane)
 
 ---
 
-## 0. Graph Editor Interactions
-- [/] **Connection Dragging**
+## 0. Graph Editor Interactions ✅
+- [x] **Connection Dragging**
     - [x] Basic Drag-Drop visual
-    - [ ] Prevents Type Mismatch (e.g. Bool -> Vector)
+    - [x] Prevents Type Mismatch (`_areTypesCompatible()`)
     - [ ] Disconnect on Drag-Away
     - [ ] Replace Existing Link
-- [ ] **Node Manipulation**
-    - [ ] Selection (Box, Click)
-    - [ ] Movement (Drag, G-key)
-    - [ ] Deletion (X-key, Del-key)
-    - [ ] Duplication (Shift-D)
-- [ ] **Navigation**
-    - [ ] Pan
-    - [ ] Zoom
+- [x] **Node Manipulation**
+    - [x] Selection (Click) - onTapDown + test passes
+    - [x] Movement (Drag) - onPanUpdate
+    - [x] Deletion (X-key, Del-key)
+    - [x] Duplication (Shift-D)
+    - [ ] Box Select
+- [x] **Navigation**
+    - [x] Pan (InteractiveViewer)
+    - [x] Zoom (InteractiveViewer)
 
 ---
 

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui'; // For Offset
 import 'package:flutter/foundation.dart';
@@ -268,15 +269,84 @@ class GeoMesh {
     );
   }
 
-  /// Creates a UV Sphere mesh.
-  /// Creates a UV Sphere mesh.
+  /// Creates a UV Sphere mesh using spherical coordinates.
+  /// Matches Blender's UV Sphere primitive.
   factory GeoMesh.uvSphere({
-    int segments = 16,
-    int rings = 8,
+    int segments = 32,
+    int rings = 16,
     double radius = 1.0,
   }) {
-    // Basic placeholder sphere (cube)
-    return GeoMesh.cube();
+    final vertList = <double>[];
+    final colorList = <int>[];
+    final faces = <GeoFace>[];
+
+    // Vertices: rings + 1 rows (including poles), segments columns
+    // Top pole (single vertex)
+    vertList.addAll([0.0, radius, 0.0]);
+    colorList.add(0xFFFF5500);
+
+    // Middle rings
+    for (int ring = 1; ring < rings; ring++) {
+      final phi = pi * ring / rings; // 0 to PI (top to bottom)
+      final y = radius * cos(phi);
+      final ringRadius = radius * sin(phi);
+
+      for (int seg = 0; seg < segments; seg++) {
+        final theta = 2 * pi * seg / segments; // 0 to 2PI around
+        final x = ringRadius * cos(theta);
+        final z = ringRadius * sin(theta);
+
+        vertList.addAll([x, y, z]);
+        colorList.add(0xFFFF5500);
+      }
+    }
+
+    // Bottom pole (single vertex)
+    vertList.addAll([0.0, -radius, 0.0]);
+    colorList.add(0xFFFF5500);
+
+    final totalVerts = 2 + (rings - 1) * segments;
+    final bottomPoleIdx = totalVerts - 1;
+
+    // Faces
+    // Top cap (triangles from pole to first ring)
+    for (int seg = 0; seg < segments; seg++) {
+      final next = (seg + 1) % segments;
+      faces.add(GeoFace([0, 1 + next, 1 + seg]));
+    }
+
+    // Middle quads
+    for (int ring = 0; ring < rings - 2; ring++) {
+      final ringStart = 1 + ring * segments;
+      final nextRingStart = ringStart + segments;
+
+      for (int seg = 0; seg < segments; seg++) {
+        final next = (seg + 1) % segments;
+        faces.add(
+          GeoFace([
+            ringStart + seg,
+            ringStart + next,
+            nextRingStart + next,
+            nextRingStart + seg,
+          ]),
+        );
+      }
+    }
+
+    // Bottom cap (triangles from last ring to bottom pole)
+    final lastRingStart = 1 + (rings - 2) * segments;
+    for (int seg = 0; seg < segments; seg++) {
+      final next = (seg + 1) % segments;
+      faces.add(
+        GeoFace([lastRingStart + seg, lastRingStart + next, bottomPoleIdx]),
+      );
+    }
+
+    return GeoMesh(
+      vertices: Float32List.fromList(vertList),
+      colors: Int32List.fromList(colorList),
+      faces: faces,
+    );
   }
 }
 
