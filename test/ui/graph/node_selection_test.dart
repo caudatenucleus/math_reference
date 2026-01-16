@@ -40,9 +40,10 @@ void main() {
     // 3. Verify Initial State
     expect(selectionManager.primarySelectedId, isNull);
 
-    // 4. Tap Node
-    await tester.tap(nodeFinder);
-    await tester.pump();
+    // 4. Tap Node at its center
+    final center = tester.getCenter(nodeFinder);
+    await tester.tapAt(center);
+    await tester.pump(const Duration(milliseconds: 100));
 
     // 5. Verify Selection
     expect(selectionManager.primarySelectedId, equals(cubeNode.id));

@@ -646,45 +646,56 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
                                         }),
                                         // 4. Active Connection Drag
                                         Positioned.fill(
-                                          child: AnimatedBuilder(
-                                            animation: _controller,
-                                            builder: (context, child) {
-                                              if (_controller
-                                                      ._dragConnectionStart ==
-                                                  null) {
-                                                return const SizedBox();
-                                              }
-                                              return CustomPaint(
-                                                painter: _DragConnectionPainter(
-                                                  start: _controller
-                                                      ._dragConnectionStart!,
-                                                  end: _controller
-                                                      ._dragConnectionCurrent!,
-                                                  canvasKey: _canvasKey,
-                                                  viewportTransform: _controller
-                                                      .viewportController
-                                                      .value,
-                                                ),
-                                              );
-                                            },
+                                          child: IgnorePointer(
+                                            ignoring:
+                                                _controller
+                                                    ._dragConnectionStart ==
+                                                null,
+                                            child: AnimatedBuilder(
+                                              animation: _controller,
+                                              builder: (context, child) {
+                                                if (_controller
+                                                        ._dragConnectionStart ==
+                                                    null) {
+                                                  return const SizedBox();
+                                                }
+                                                return CustomPaint(
+                                                  painter: _DragConnectionPainter(
+                                                    start: _controller
+                                                        ._dragConnectionStart!,
+                                                    end: _controller
+                                                        ._dragConnectionCurrent!,
+                                                    canvasKey: _canvasKey,
+                                                    viewportTransform:
+                                                        _controller
+                                                            .viewportController
+                                                            .value,
+                                                  ),
+                                                );
+                                              },
+                                            ),
                                           ),
                                         ),
                                         // 5. Knife Tool Path
                                         Positioned.fill(
-                                          child: AnimatedBuilder(
-                                            animation: _controller,
-                                            builder: (context, child) {
-                                              if (_controller
-                                                  .knifePath
-                                                  .isEmpty) {
-                                                return const SizedBox();
-                                              }
-                                              return CustomPaint(
-                                                painter: _KnifePainter(
-                                                  path: _controller.knifePath,
-                                                ),
-                                              );
-                                            },
+                                          child: IgnorePointer(
+                                            ignoring:
+                                                _controller.knifePath.isEmpty,
+                                            child: AnimatedBuilder(
+                                              animation: _controller,
+                                              builder: (context, child) {
+                                                if (_controller
+                                                    .knifePath
+                                                    .isEmpty) {
+                                                  return const SizedBox();
+                                                }
+                                                return CustomPaint(
+                                                  painter: _KnifePainter(
+                                                    path: _controller.knifePath,
+                                                  ),
+                                                );
+                                              },
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -1076,134 +1087,136 @@ class _NodeWidgetState extends State<_NodeWidget> {
     // Parent already wraps in Positioned, so return GestureDetector directly
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () {
+      // Use onTapDown for immediate response without gesture disambiguation wait
+      onTapDown: (_) {
+        debugPrint('DEBUG: onTapDown triggered for node ${widget.node.id}');
+        final isMulti = HardwareKeyboard.instance.isShiftPressed;
+        if (isMulti) {
+          context.read<SelectionManager>().toggle(widget.node.id);
+        } else {
+          context.read<SelectionManager>().select(widget.node.id);
+        }
+        controller.selectNode(widget.node.id);
+      },
+      onPanStart: (details) {
+        _dragStartPos = widget.node.position;
+        // Also select on drag start
+        if (!isSelected) {
           final isMulti = HardwareKeyboard.instance.isShiftPressed;
           if (isMulti) {
             context.read<SelectionManager>().toggle(widget.node.id);
           } else {
             context.read<SelectionManager>().select(widget.node.id);
           }
+          // Legacy controller sync
           controller.selectNode(widget.node.id);
-        },
-        onPanStart: (details) {
-          _dragStartPos = widget.node.position;
-          // Also select on drag start
-          if (!isSelected) {
-            final isMulti = HardwareKeyboard.instance.isShiftPressed;
-            if (isMulti) {
-              context.read<SelectionManager>().toggle(widget.node.id);
-            } else {
-              context.read<SelectionManager>().select(widget.node.id);
-            }
-            // Legacy controller sync
-            controller.selectNode(widget.node.id);
-          }
-        },
-        onPanUpdate: (details) {
-          final scale = controller.viewportController.value.getMaxScaleOnAxis();
-          widget.node.position += details.delta / scale;
-          tree.refresh();
-        },
-        onPanEnd: (details) {
-          if (_dragStartPos != null && _dragStartPos != widget.node.position) {
-            undoManager.execute(
-              MoveNodeCommand(
-                widget.tree,
-                widget.node.id,
-                _dragStartPos!,
-                widget.node.position,
-              ),
-            );
-          }
-          _dragStartPos = null;
-        },
-        child: Container(
-          width: 200, // Fixed width
-          decoration: BoxDecoration(
-            color: const Color(0xFF2B2D31),
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: isSelected
-                  ? const Color(0xFFFFCC00)
-                  : Colors.black, // Orange highlight
-              width: isSelected ? 2 : 1,
+        }
+      },
+      onPanUpdate: (details) {
+        final scale = controller.viewportController.value.getMaxScaleOnAxis();
+        widget.node.position += details.delta / scale;
+        tree.refresh();
+      },
+      onPanEnd: (details) {
+        if (_dragStartPos != null && _dragStartPos != widget.node.position) {
+          undoManager.execute(
+            MoveNodeCommand(
+              widget.tree,
+              widget.node.id,
+              _dragStartPos!,
+              widget.node.position,
             ),
-            boxShadow: isSelected
-                ? [
-                    const BoxShadow(
-                      color: Color(0x40FFCC00),
-                      blurRadius: 8,
-                      spreadRadius: 2,
-                    ),
-                  ]
-                : [
-                    const BoxShadow(
-                      color: Colors.black45,
-                      blurRadius: 6,
-                      offset: Offset(4, 4),
-                    ),
-                  ],
+          );
+        }
+        _dragStartPos = null;
+      },
+      child: Container(
+        width: 200, // Fixed width
+        decoration: BoxDecoration(
+          color: const Color(0xFF2B2D31),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: isSelected
+                ? const Color(0xFFFFCC00)
+                : Colors.black, // Orange highlight
+            width: isSelected ? 2 : 1,
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Header
-              Container(
-                height: 32,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: _getNodeHeaderColor(widget.node),
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(8),
+          boxShadow: isSelected
+              ? [
+                  const BoxShadow(
+                    color: Color(0x40FFCC00),
+                    blurRadius: 8,
+                    spreadRadius: 2,
                   ),
-                ),
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  widget.node.name,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                ]
+              : [
+                  const BoxShadow(
+                    color: Colors.black45,
+                    blurRadius: 6,
+                    offset: Offset(4, 4),
                   ),
-                ),
-              ),
-
-              // Body
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  children: [
-                    // Inputs
-                    ...widget.node.inputs.map((socket) {
-                      return _SocketRow(
-                        nodeId: widget.node.id,
-                        socket: socket,
-                        isInput: true,
-                        isConnected: false, // In real app, check implementation
-                        onChanged: () => tree.refresh(),
-                      );
-                    }),
-
-                    if (widget.node.inputs.isNotEmpty &&
-                        widget.node.outputs.isNotEmpty)
-                      const Divider(color: Colors.white12, height: 16),
-
-                    // Outputs
-                    ...widget.node.outputs.map((socket) {
-                      return _SocketRow(
-                        nodeId: widget.node.id,
-                        socket: socket,
-                        isInput: false,
-                        isConnected: false,
-                        onChanged: () {},
-                      );
-                    }),
-                  ],
-                ),
-              ),
-            ],
-          ),
+                ],
         ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Header
+            Container(
+              height: 32,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: _getNodeHeaderColor(widget.node),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(8),
+                ),
+              ),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                widget.node.name,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            // Body
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                children: [
+                  // Inputs
+                  ...widget.node.inputs.map((socket) {
+                    return _SocketRow(
+                      nodeId: widget.node.id,
+                      socket: socket,
+                      isInput: true,
+                      isConnected: false, // In real app, check implementation
+                      onChanged: () => tree.refresh(),
+                    );
+                  }),
+
+                  if (widget.node.inputs.isNotEmpty &&
+                      widget.node.outputs.isNotEmpty)
+                    const Divider(color: Colors.white12, height: 16),
+
+                  // Outputs
+                  ...widget.node.outputs.map((socket) {
+                    return _SocketRow(
+                      nodeId: widget.node.id,
+                      socket: socket,
+                      isInput: false,
+                      isConnected: false,
+                      onChanged: () {},
+                    );
+                  }),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
