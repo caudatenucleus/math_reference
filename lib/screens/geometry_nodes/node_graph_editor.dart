@@ -1204,7 +1204,6 @@ class _NodeWidgetState extends State<_NodeWidget> {
             ],
           ),
         ),
-      ),
     );
   }
 
