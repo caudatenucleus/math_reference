@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:flutter/foundation.dart';
 import '../command.dart';
 import '../geometry_context.dart';
 
@@ -134,6 +135,23 @@ class AddLinkCommand extends Command {
 
   @override
   void execute() {
+    // 0. Validate socket type compatibility
+    final fromNode = tree.nodes[fromNodeId];
+    final toNode = tree.nodes[toNodeId];
+    if (fromNode == null || toNode == null) return;
+
+    final fromSocket = fromNode.outputs
+        .where((s) => s.id == fromSocketId)
+        .firstOrNull;
+    final toSocket = toNode.inputs.where((s) => s.id == toSocketId).firstOrNull;
+    if (fromSocket == null || toSocket == null) return;
+
+    // Type compatibility check - reject mismatched types
+    if (!_areTypesCompatible(fromSocket.type, toSocket.type)) {
+      debugPrint('Type mismatch: ${fromSocket.type} → ${toSocket.type}');
+      return;
+    }
+
     // 1. Check for existing links to the target socket (Replacement Logic)
     // We assume input sockets generally only accept one connection unless specified otherwise.
     // For now, enforce single connection for all inputs.
@@ -165,6 +183,21 @@ class AddLinkCommand extends Command {
     );
     _createdLinkId = link.id;
     tree.restoreLink(link);
+  }
+
+  /// Check if source and target socket types are compatible.
+  /// Compatible types: same type, or float↔integer implicit conversion
+  bool _areTypesCompatible(SocketType source, SocketType target) {
+    if (source == target) return true;
+
+    // Implicit numeric conversions (Blender allows float↔int)
+    const numericTypes = {SocketType.float, SocketType.integer};
+    if (numericTypes.contains(source) && numericTypes.contains(target)) {
+      return true;
+    }
+
+    // No other implicit conversions allowed
+    return false;
   }
 
   @override
