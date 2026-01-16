@@ -353,7 +353,12 @@ class ConeNode extends GeometryNode {
     final radiusTop = (inputs['radius_top'] as num?)?.toDouble() ?? 0.0;
     final radiusBottom = (inputs['radius_bottom'] as num?)?.toDouble() ?? 1.0;
     final depth = (inputs['depth'] as num?)?.toDouble() ?? 2.0;
-    return GeoMesh.cone(vertices: vertices, radiusTop: radiusTop, radiusBottom: radiusBottom, depth: depth);
+    return GeoMesh.cone(
+      vertices: vertices,
+      radiusTop: radiusTop,
+      radiusBottom: radiusBottom,
+      depth: depth,
+    );
   }
 }
 
@@ -410,7 +415,12 @@ class TorusNode extends GeometryNode {
     final minorSegments = (inputs['minor_segments'] as num?)?.toInt() ?? 12;
     final majorRadius = (inputs['major_radius'] as num?)?.toDouble() ?? 1.0;
     final minorRadius = (inputs['minor_radius'] as num?)?.toDouble() ?? 0.25;
-    return GeoMesh.torus(majorSegments: majorSegments, minorSegments: minorSegments, majorRadius: majorRadius, minorRadius: minorRadius);
+    return GeoMesh.torus(
+      majorSegments: majorSegments,
+      minorSegments: minorSegments,
+      majorRadius: majorRadius,
+      minorRadius: minorRadius,
+    );
   }
 }
 
@@ -683,6 +693,20 @@ class VectorMathNode extends GeometryNode {
             isInput: true,
             value: Vector3.zero(),
           ),
+          NodeSocket(
+            id: 'scale',
+            name: 'Scale',
+            type: SocketType.float,
+            isInput: true,
+            value: 1.0,
+          ),
+          NodeSocket(
+            id: 'operation',
+            name: 'Op',
+            type: SocketType.float,
+            isInput: true,
+            value: 0.0,
+          ),
         ],
         outputs: [
           NodeSocket(
@@ -704,7 +728,59 @@ class VectorMathNode extends GeometryNode {
     Map<String, dynamic> inputs,
     EvaluationContext context,
   ) async {
-    return Vector3.zero();
+    final v1 = inputs['vec1'] as Vector3? ?? Vector3.zero();
+    final v2 = inputs['vec2'] as Vector3? ?? Vector3.zero();
+    final scale = (inputs['scale'] as num?)?.toDouble() ?? 1.0;
+    final op = (inputs['operation'] as num?)?.toInt() ?? 0;
+
+    Vector3 resultVec = Vector3.zero();
+    double resultFloat = 0.0;
+
+    switch (op) {
+      case 0: // Add
+        resultVec = v1 + v2;
+        break;
+      case 1: // Subtract
+        resultVec = v1 - v2;
+        break;
+      case 2: // Multiply (element-wise)
+        resultVec = Vector3(v1.x * v2.x, v1.y * v2.y, v1.z * v2.z);
+        break;
+      case 3: // Divide (element-wise)
+        resultVec = Vector3(
+          v2.x != 0 ? v1.x / v2.x : 0,
+          v2.y != 0 ? v1.y / v2.y : 0,
+          v2.z != 0 ? v1.z / v2.z : 0,
+        );
+        break;
+      case 4: // Cross Product
+        resultVec = v1.cross(v2);
+        break;
+      case 5: // Dot Product
+        resultFloat = v1.dot(v2);
+        break;
+      case 6: // Normalize
+        resultVec = v1.normalized();
+        break;
+      case 7: // Length
+        resultFloat = v1.length;
+        break;
+      case 8: // Distance
+        resultFloat = (v1 - v2).length;
+        break;
+      case 9: // Scale
+        resultVec = v1 * scale;
+        break;
+      case 10: // Reflect
+        resultVec = v1.reflected(v2.normalized());
+        break;
+      case 11: // Project
+        final denom = v2.dot(v2);
+        resultVec = denom != 0 ? v2 * (v1.dot(v2) / denom) : Vector3.zero();
+        break;
+    }
+
+    return {'vector': resultVec, 'float': resultFloat};
   }
 }
 

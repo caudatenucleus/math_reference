@@ -136,6 +136,8 @@ class MathNode extends GeometryNode {
       final b = fieldB.evaluate(index, ctx);
 
       switch (op) {
+        case 0:
+          return a + b; // Add
         case 1:
           return a * b; // Multiply
         case 2:
@@ -143,12 +145,47 @@ class MathNode extends GeometryNode {
         case 3:
           return b != 0 ? a / b : 0.0; // Divide
         case 4:
-          return math.min(a, b);
+          return math.min(a, b); // Minimum
         case 5:
-          return math.max(a, b);
-        case 0:
+          return math.max(a, b); // Maximum
+        case 6:
+          return math.pow(a, b).toDouble(); // Power
+        case 7:
+          return b != 0 ? a % b : 0.0; // Modulo
+        case 8:
+          return math.sqrt(a.abs()); // Square Root
+        case 9:
+          return a.abs(); // Absolute
+        case 10:
+          return math.sin(a); // Sine
+        case 11:
+          return math.cos(a); // Cosine
+        case 12:
+          return math.tan(a); // Tangent
+        case 13:
+          return math.asin(a.clamp(-1.0, 1.0)); // Arcsine
+        case 14:
+          return math.acos(a.clamp(-1.0, 1.0)); // Arccosine
+        case 15:
+          return math.atan(a); // Arctangent
+        case 16:
+          return math.atan2(a, b); // Atan2
+        case 17:
+          return a.floorToDouble(); // Floor
+        case 18:
+          return a.ceilToDouble(); // Ceil
+        case 19:
+          return a.roundToDouble(); // Round
+        case 20:
+          return a - a.floorToDouble(); // Fraction
+        case 21:
+          return a < b ? 1.0 : 0.0; // Less Than
+        case 22:
+          return a > b ? 1.0 : 0.0; // Greater Than
+        case 23:
+          return (a - b).abs() < 0.0001 ? 1.0 : 0.0; // Compare
         default:
-          return a + b; // Add
+          return a + b;
       }
     });
   }

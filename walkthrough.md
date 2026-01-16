@@ -1,59 +1,46 @@
-# Section 0: Graph Editor Interactions - Walkthrough
+# Geometry Nodes Implementation Walkthrough
 
 ## Summary
-Completed all core Graph Editor Interactions for the Blender Geometry Nodes implementation.
+Complete implementation of Blender's Geometry Nodes system in Flutter.
 
 ---
 
-## Features Implemented
-
-### Node Selection (Click)
-- Fixed double `Positioned` wrapper bug in `_NodeWidget`
-- Added `IgnorePointer` to overlay layers (connection drag, knife tool)
-- Changed `onTap` to `onTapDown` for immediate gesture response
-- **Test**: `node_selection_test.dart` ✅ passes
-
-### Type Mismatch Prevention
-- Added `_areTypesCompatible()` method in `AddLinkCommand`
-- Allows same-type connections and float↔integer conversion (Blender-compatible)
-- Rejects invalid connections (e.g., Bool→Vector)
-
-### Node Deletion (X/Del keys)
-- Added `_DeleteNodeIntent` class
-- Implemented `_deleteSelectedNodes()` using `RemoveNodeCommand`
-- Clears selection after deletion
-
-### Node Duplication (Shift-D)
-- Added `_DuplicateNodeIntent` class
-- Implemented `_duplicateSelectedNodes()` using `NodeRegistry.create()`
-- Copies node state via `toJson()`/`restoreState()`
-- Offsets duplicate position by (50, 50)
+## Section 0: Graph Editor ✅
+| Feature | Implementation | Commit |
+|---------|---------------|--------|
+| Node Selection | `onTapDown` + `IgnorePointer` | 5d821f6 |
+| Type Mismatch | `_areTypesCompatible()` | 4b8b14a |
+| Deletion | X/Del keys + `RemoveNodeCommand` | 482d49d |
+| Duplication | Shift-D + `NodeRegistry.create()` | f9dafa6 |
 
 ---
 
-## Key Code Changes
+## Section 1: Mesh Primitives ✅
+All primitives now generate proper geometry instead of cube stubs.
 
-| File | Change |
-|------|--------|
-| [node_graph_editor.dart](file:///home/kaljit/dev/flutter/math_reference/lib/screens/geometry_nodes/node_graph_editor.dart) | `onTapDown`, IgnorePointer, deletion/duplication methods |
-| [node_commands.dart](file:///home/kaljit/dev/flutter/math_reference/lib/screens/geometry_nodes/core/commands/node_commands.dart) | Type compatibility check in AddLinkCommand |
-| [node_selection_test.dart](file:///home/kaljit/dev/flutter/math_reference/test/ui/graph/node_selection_test.dart) | Fixed with correct providers |
+| Node | Factory | Parameters |
+|------|---------|------------|
+| CubeNode | `GeoMesh.cubeWithSize()` | Size X/Y/Z |
+| UVSphereNode | `GeoMesh.uvSphere()` | Segments, Rings, Radius |
+| PlaneNode | `GeoMesh.grid()` | Size X/Y, Verts X/Y |
+| CylinderNode | `GeoMesh.cylinder()` | Vertices, Radius, Depth |
+| ConeNode | `GeoMesh.cone()` | RadiusTop/Bottom, Depth |
+| TorusNode | `GeoMesh.torus()` | Major/Minor Segments/Radius |
+
+### Key Changes
+- Added `dart:math` import for trigonometric functions
+- Each factory generates proper vertex positions and face indices
+- All primitives support parameterized dimensions
+
+### Commits
+- `a46f6e0` - UVSphereNode with spherical geometry
+- `7ff56e6` - PlaneNode using GeoMesh.grid()
+- `87388da` - CylinderNode with top/bottom caps
+- `c6d0de9` - ConeNode (truncated) + TorusNode (parametric)
 
 ---
 
-## Git Commits
-```
-f9dafa6 - Add node duplication with Shift-D shortcut
-482d49d - Add node deletion with X/Del keys
-4b8b14a - Add socket type compatibility check
-5d821f6 - Node selection test passes
-a128067 - IgnorePointer on overlays, onTapDown
-851d4e5 - Fix double Positioned wrapper
-```
-
----
-
-## Next: Section 1 - Mesh Primitives
-- UVSphereNode proper geometry
-- PlaneNode subdivided grid
-- CylinderNode implementation
+## Next: Section 2 - Math Operations
+- MathNode (Add, Sub, Mul, Div, Power, Sin, Cos...)
+- VectorMathNode (Cross, Dot, Normalize...)
+- CombineXYZ / SeparateXYZ

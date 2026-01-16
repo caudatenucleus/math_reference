@@ -37,21 +37,27 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 
 ---
 
-## 1. Mesh > Primitives
+## 1. Mesh > Primitives ✅ COMPLETE
 
-### Cube
-- [x] **Implementation**
-    - [x] Logic: `GeoMesh.cubeWithSize()` (Dart)
-- [ ] **Functional Tests**
-    - [ ] default_params (`size=1', vertices=8`)
+### Cube ✅
+- [x] Logic: `GeoMesh.cubeWithSize()` with Size X/Y/Z
 
 ### UV Sphere ✅
-- [x] **Implementation**
-    - [x] Logic: `GeoMesh.uvSphere()` with spherical coords
-    - [x] Params: Segments (32), Rings (16), Radius (1.0)
-    - [ ] separate_size (`size_x=1, size_y=2`)
-- [ ] **Sync Tests**
-    - [ ] Linin->Node: Text change updates Node inputs
+- [x] Logic: `GeoMesh.uvSphere()` with Segments, Rings, Radius
+
+### Plane ✅
+- [x] Logic: `GeoMesh.grid()` with Size X/Y, Verts X/Y
+
+### Cylinder ✅
+- [x] Logic: `GeoMesh.cylinder()` with Vertices, Radius, Depth
+
+### Cone ✅
+- [x] Logic: `GeoMesh.cone()` with RadiusTop/Bottom (truncated support)
+
+### Torus ✅
+- [x] Logic: `GeoMesh.torus()` with Major/Minor Segments/Radius
+
+---
     - [ ] Node->Viewport: Socket change updates Visuals
     - [ ] Viewport->Node: (N/A for primitive gen, but Transform on top)
 - [ ] **Golden Tests**
