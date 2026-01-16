@@ -16,14 +16,14 @@ Complete implementation of Blender's Geometry Nodes system in Flutter.
 ---
 
 ## Section 1: Mesh Primitives ✅
-| Node | Factory |
-|------|---------|
-| CubeNode | `GeoMesh.cubeWithSize()` |
-| UVSphereNode | `GeoMesh.uvSphere()` |
-| PlaneNode | `GeoMesh.grid()` |
-| CylinderNode | `GeoMesh.cylinder()` |
-| ConeNode | `GeoMesh.cone()` |
-| TorusNode | `GeoMesh.torus()` |
+| Node | Factory | Linin Support |
+|------|---------|---------------|
+| CubeNode | `GeoMesh.cubeWithSize()` | `mesh.primitive_cube_add()` |
+| UVSphereNode | `GeoMesh.uvSphere()` | `mesh.primitive_uv_sphere_add()` |
+| PlaneNode | `GeoMesh.grid()` | `mesh.primitive_grid_add()` |
+| CylinderNode | `GeoMesh.cylinder()` | `mesh.primitive_cylinder_add()` |
+| ConeNode | `GeoMesh.cone()` | `mesh.primitive_cone_add()` |
+| TorusNode | `GeoMesh.torus()` | `mesh.primitive_torus_add()` |
 
 ---
 
@@ -43,15 +43,16 @@ Complete implementation of Blender's Geometry Nodes system in Flutter.
 
 ---
 
+## Integration: Linin Editor Sync ✅
+- **Script Execution**: The Linin Editor can now execute scripts to spawn nodes in the graph.
+- **Commands**: Support for `mesh.primitive_*_add()` and `PrimitiveType` constants.
+- **Sync**: Execution updates the Node Graph, which in turn updates the Viewport.
+
+---
+
 ## Git Commits
 | Hash | Description |
 |------|-------------|
-| f8cf3a7 | MathNode + VectorMathNode |
-| c6d0de9 | ConeNode + TorusNode |
-| 87388da | CylinderNode |
-| 7ff56e6 | PlaneNode |
-| a46f6e0 | UVSphereNode |
-| f9dafa6 | Shift-D duplication |
-| 482d49d | X/Del deletion |
-| 4b8b14a | Type compatibility |
-| 5d821f6 | Selection test passes |
+| aca281a | All core Geometry Nodes sections complete |
+| 88b3673 | Update tracking files: Section 3 Instances already complete |
+| f8cf3a7 | MathNode + VectorMathNode expanded |

@@ -314,6 +314,9 @@ void main() {
         nodeToAdd = PlaneNode();
       } else if (trimmed.contains('PrimitiveType.CUBE')) {
         nodeToAdd = CubeNode();
+      } else if (trimmed.contains('geometry.transform') ||
+          trimmed.contains('TransformNode')) {
+        nodeToAdd = TransformNode();
       }
 
       if (nodeToAdd != null) {

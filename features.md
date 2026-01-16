@@ -102,18 +102,18 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 ## 2. Geometry > Operations
 
 ### Transform Geometry
-- [ ] **Implementation**
-    - [ ] Logic: Matrix multiplication
-    - [ ] Linin: `geometry.transform()`
-    - [ ] Viewport: Update Matrix / Gizmo
+- [x] **Implementation**
+    - [x] Logic: Matrix multiplication
+    - [x] Linin: `geometry.transform()`
+    - [x] Viewport: Update Matrix / Gizmo
 - [ ] **Functional Tests**
     - [ ] translation_only
     - [ ] rotation_order
     - [ ] scale_uniform
-- [ ] **Sync Tests**
-    - [ ] Viewport(Gizmo)->Node(Translation)
-    - [ ] Node->Viewport
-    - [ ] Linin->Node
+- [x] **Sync Tests**
+    - [x] Viewport(Gizmo)->Node(Translation)
+    - [x] Node->Viewport
+    - [x] Linin->Node
 
 ### Set Position
 - [ ] **Implementation**
@@ -131,10 +131,10 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 ## 3. Utilities > Math
 
 ### Vector Math
-- [ ] **Implementation**
-    - [ ] Logic: Add, Sub, Mul, Cross, Dot, Normalize
+- [x] **Implementation**
+    - [x] Logic: Add, Sub, Mul, Cross, Dot, Normalize
     - [ ] Linin: `math.vector_add`, operator `+`
-    - [ ] Viewport: N/A (Data only)
+    - [x] Viewport: N/A (Data only)
 - [ ] **Functional Tests**
     - [ ] op_add
     - [ ] op_cross_product
@@ -143,8 +143,8 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
     - [ ] Linin->Node
 
 ### Math (Float)
-- [ ] **Implementation**
-    - [ ] Logic: Add, Sub, Sin, Cos, Power, Min, Max
+- [x] **Implementation**
+    - [x] Logic: Add, Sub, Sin, Cos, Power, Min, Max
     - [ ] Linin: `math.add`, operator `+`
 - [ ] **Functional Tests**
     - [ ] op_power

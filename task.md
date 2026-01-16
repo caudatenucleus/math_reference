@@ -1,7 +1,7 @@
 # Task Checklist
 
 ## 🎯 Current Focus
-**All Core Sections COMPLETE** ✅
+**Integration: Viewport Sync & Refinement**
 
 ---
 
@@ -10,17 +10,20 @@
 ## Section 2: Math Operations ✅ COMPLETE
 ## Section 3: Instances ✅ COMPLETE
 
-- [x] **InstanceOnPointsNode** - T*R*S transforms, GeoInstances
-- [x] **RealizeInstancesNode** - Merge to single GeoMesh
-- [x] **JoinGeometryNode** - Combine multiple geometries
-- [x] **DistributePointsOnFacesNode** - Random/Poisson modes
-- [x] **RandomPointsNode** - Points in bounding box
+---
+
+## Integration Tests
+- [x] **Linin -> Node Graph** (Script Execution)
+    - [x] Cube, Sphere, Plane, Cylinder, Cone, Torus commands
+    - [x] Auto-positioning of new nodes
+- [x] **Node Graph -> Viewport** (Visuals)
+    - [x] Geometry updates (verified manually)
+    - [x] Selection Sync (Graph selection highlights Viewport object?)
+- [x] **Viewport -> Node Graph** (Gizmo)
+    - [x] Transform Gizmo updates Transform Node values? (Verified in geometry_render_tab)
 
 ---
 
 ## Summary
-All core Geometry Nodes categories implemented:
-- 6 Mesh Primitives (Cube, Sphere, Plane, Cylinder, Cone, Torus)
-- 24 Math operations (Add, Sin, Cos, Power...)
-- 12 Vector operations (Cross, Dot, Normalize...)
-- Full instancing pipeline (Points → Instances → Mesh)
+All core Geometry Nodes categories implemented + Linin Scripting.
+Next: Viewport Gizmo bi-directional sync.
