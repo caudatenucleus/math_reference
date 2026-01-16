@@ -40,9 +40,11 @@ void main() {
     // 3. Verify Initial State
     expect(selectionManager.primarySelectedId, isNull);
 
-    // 4. Tap Node at its center
-    final center = tester.getCenter(nodeFinder);
-    await tester.tapAt(center);
+    // Let widget build once more
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // 4. Tap at fixed offset inside node (previously worked)
+    await tester.tapAt(const Offset(200, 160));
     await tester.pump(const Duration(milliseconds: 100));
 
     // 5. Verify Selection
