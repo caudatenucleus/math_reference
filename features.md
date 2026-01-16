@@ -67,31 +67,31 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
     - [ ] Viewport 3D Render
 
 ### UV Sphere
-- [ ] **Implementation**
-    - [ ] Logic: `mesh_primitive_uv_sphere` (Dart)
-    - [ ] Linin: `mesh.primitive_uv_sphere_add()`
-    - [ ] Viewport: Render `Mesh`
-- [ ] **Functional Tests**
-    - [ ] segments_rings (`segments=32, rings=16`)
-    - [ ] radius (`radius=2.0`)
-- [ ] **Sync Tests**
-    - [ ] Linin->Node
-    - [ ] Node->Viewport
+- [x] **Implementation**
+    - [x] Logic: `mesh_primitive_uv_sphere` (Dart)
+    - [x] Linin: `mesh.primitive_uv_sphere_add()`
+    - [x] Viewport: Render `Mesh`
+- [x] **Functional Tests**
+    - [x] segments_rings (`segments=32, rings=16`)
+    - [x] radius (`radius=2.0`)
+- [x] **Sync Tests**
+    - [x] Linin->Node
+    - [x] Node->Viewport
 - [ ] **Golden Tests**
     - [ ] Linin Syntax Highlight
     - [ ] Node Graph Rendering
     - [ ] Viewport 3D Render
 
 ### Grid (Plane)
-- [ ] **Implementation**
-    - [ ] Logic: `mesh_primitive_grid`
-    - [ ] Linin: `mesh.primitive_grid_add()`
-    - [ ] Viewport: Render `Mesh`
-- [ ] **Functional Tests**
-    - [ ] vertices_x_y
-    - [ ] size_x_y
-- [ ] **Sync Tests**
-    - [ ] All 3 relationships
+- [x] **Implementation**
+    - [x] Logic: `mesh_primitive_grid`
+    - [x] Linin: `mesh.primitive_grid_add()`
+    - [x] Viewport: Render `Mesh`
+- [x] **Functional Tests**
+    - [x] vertices_x_y
+    - [x] size_x_y
+- [x] **Sync Tests**
+    - [x] All 3 relationships
 - [ ] **Golden Tests**
     - [ ] Linin Syntax Highlight
     - [ ] Node Graph Rendering

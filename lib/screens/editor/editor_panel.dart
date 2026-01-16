@@ -3,6 +3,11 @@ import 'package:math_reference/ui/resizable_split_view.dart';
 import 'package:math_reference/screens/geometry_nodes/node_graph_editor.dart';
 import 'package:math_reference/core/selection/selection_manager.dart';
 import 'package:provider/provider.dart';
+import 'package:math_reference/screens/geometry_nodes/core/commands/node_commands.dart';
+import 'package:math_reference/screens/geometry_nodes/core/concrete_nodes.dart';
+import 'package:math_reference/screens/geometry_nodes/core/primitive_nodes.dart';
+import 'package:math_reference/screens/geometry_nodes/core/geometry_context.dart';
+import 'package:math_reference/screens/geometry_nodes/core/command.dart';
 
 /// Editor Panel with toggle buttons for Linin Editor and Node Editor.
 /// When both are enabled, shows a vertical resizable split.
@@ -204,7 +209,7 @@ void main() {
                     color: Colors.green,
                   ),
                   tooltip: 'Run Script',
-                  onPressed: () {},
+                  onPressed: _runScript,
                 ),
               ],
             ),
@@ -259,6 +264,80 @@ void main() {
       _controller.selection = TextSelection(
         baseOffset: index,
         extentOffset: index + 'createCube'.length,
+      );
+    }
+  }
+
+  void _runScript() {
+    final script = _controller.text;
+    NodeTree? tree;
+    try {
+      tree = context.read<NodeTree>();
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Error: NodeTree not found in context')),
+      );
+      return;
+    }
+
+    NodeUndoManager? undoManager;
+    try {
+      undoManager = context.read<NodeUndoManager>();
+    } catch (_) {}
+
+    final lines = script.split('\n');
+    int addedCount = 0;
+
+    for (final line in lines) {
+      final trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.isEmpty) continue;
+
+      GeometryNode? nodeToAdd;
+
+      if (trimmed.contains('mesh.primitive_cube_add')) {
+        nodeToAdd = CubeNode();
+      } else if (trimmed.contains('mesh.primitive_uv_sphere_add') ||
+          trimmed.contains('PrimitiveType.UV_SPHERE')) {
+        nodeToAdd = UVSphereNode();
+      } else if (trimmed.contains('mesh.primitive_cylinder_add') ||
+          trimmed.contains('PrimitiveType.CYLINDER')) {
+        nodeToAdd = CylinderNode();
+      } else if (trimmed.contains('mesh.primitive_cone_add') ||
+          trimmed.contains('PrimitiveType.CONE')) {
+        nodeToAdd = ConeNode();
+      } else if (trimmed.contains('mesh.primitive_torus_add') ||
+          trimmed.contains('PrimitiveType.TORUS')) {
+        nodeToAdd = TorusNode();
+      } else if (trimmed.contains('mesh.primitive_grid_add') ||
+          trimmed.contains('PrimitiveType.GRID') ||
+          trimmed.contains('PrimitiveType.PLANE')) {
+        nodeToAdd = PlaneNode();
+      } else if (trimmed.contains('PrimitiveType.CUBE')) {
+        nodeToAdd = CubeNode();
+      }
+
+      if (nodeToAdd != null) {
+        nodeToAdd.position = Offset(
+          100.0 + (addedCount * 50),
+          200.0 + (addedCount * 50),
+        );
+
+        if (undoManager != null) {
+          undoManager.execute(AddNodeCommand(tree, nodeToAdd));
+        } else {
+          tree.addNode(nodeToAdd);
+        }
+        addedCount++;
+      }
+    }
+
+    if (addedCount > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Executed script: Added $addedCount nodes')),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No recognized commands executed')),
       );
     }
   }
