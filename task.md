@@ -16,11 +16,11 @@
 
 ## Section 1: Mesh Primitives [IN PROGRESS]
 - [x] CubeNode - Size X/Y/Z inputs added
-- [/] **UVSphereNode** ← ACTIVE
-    - [ ] Proper spherical geometry
-    - [ ] Inputs: Segments, Rings, Radius
-    - [ ] UV coordinates
-- [ ] PlaneNode
+- [x] **UVSphereNode** ✅ COMPLETE
+    - [x] Proper spherical geometry
+    - [x] Inputs: Segments, Rings, Radius
+    - [ ] UV coordinates (deferred)
+- [/] **PlaneNode** ← ACTIVE
     - [ ] Subdivided grid
     - [ ] Size X/Y, Verts X/Y inputs
 - [ ] CylinderNode

@@ -127,8 +127,17 @@ class PlaneNode extends GeometryNode {
     Map<String, dynamic> inputs,
     EvaluationContext context,
   ) async {
-    // Stub implementation
-    return GeoMesh.cube(); // Placeholder
+    final sizeX = (inputs['size_x'] as num?)?.toDouble() ?? 2.0;
+    final sizeY = (inputs['size_y'] as num?)?.toDouble() ?? 2.0;
+    final vertsX = (inputs['verts_x'] as num?)?.toInt() ?? 2;
+    final vertsY = (inputs['verts_y'] as num?)?.toInt() ?? 2;
+
+    return GeoMesh.grid(
+      sizeX: sizeX,
+      sizeY: sizeY,
+      verticesX: vertsX,
+      verticesY: vertsY,
+    );
   }
 }
 

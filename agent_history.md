@@ -27,6 +27,8 @@
 | 09:40 | Shift-D duplication | NodeRegistry.create() pattern | Commit f9dafa6 |
 | 09:45 | Section 0 complete | All core editor features done | Ready for Section 1 |
 | 10:28 | User feedback | Update artifacts after each action | History now tabular |
+| 10:30 | GeoMesh.uvSphere() | Proper spherical geometry with pi/sin/cos | Added dart:math import |
+| 10:31 | UVSphereNode.execute() | Use new factory with params | Commit pending |
 
 ---
 

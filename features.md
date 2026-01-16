@@ -40,12 +40,15 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 ## 1. Mesh > Primitives
 
 ### Cube
-- [ ] **Implementation**
-    - [ ] Logic: `mesh_primitive_cube` (Dart)
-    - [ ] Linin: `mesh.primitive_cube_add()`
-    - [ ] Viewport: Render `Mesh`
+- [x] **Implementation**
+    - [x] Logic: `GeoMesh.cubeWithSize()` (Dart)
 - [ ] **Functional Tests**
     - [ ] default_params (`size=1', vertices=8`)
+
+### UV Sphere ✅
+- [x] **Implementation**
+    - [x] Logic: `GeoMesh.uvSphere()` with spherical coords
+    - [x] Params: Segments (32), Rings (16), Radius (1.0)
     - [ ] separate_size (`size_x=1, size_y=2`)
 - [ ] **Sync Tests**
     - [ ] Linin->Node: Text change updates Node inputs
