@@ -1,0 +1,63 @@
+(* 
+  Linin Language Grammar (EBNF)
+  Used for PetitParser implementation in Dart.
+*)
+  
+(* Top Level *)
+Program       ::= Statement*
+
+Statement     ::= Assignment ";"
+                | ExpressionStmt ";"
+                | ContextBlock
+
+(* Assignments & Declarations *)
+(* covers: mesh = primitive_cube(); and mesh.pos += vec3(0,1,0); *)
+Assignment    ::= Accessor AssignmentOp Expression
+
+AssignmentOp  ::= "=" | "+=" | "-=" | "*=" | "/="
+
+(* Expressions *)
+ExpressionStmt::= Expression
+
+Expression    ::= LogicalOr
+
+LogicalOr     ::= LogicalAnd ( "||" LogicalAnd )*
+LogicalAnd    ::= Equality ( "&&" Equality )*
+Equality      ::= Relational ( ("==" | "!=") Relational )*
+Relational    ::= Additive ( ("<" | ">" | "<=" | ">=") Additive )*
+Additive      ::= Multiplicative ( ("+" | "-") Multiplicative )*
+Multiplicative::= Unary ( ("*" | "/" | "%") Unary )*
+
+Unary         ::= ( "-" | "!" ) Unary
+                | Postfix
+
+(* Postfix handles member access and function calls conceptually chained *)
+Postfix       ::= Primary ( PropertyAccess | FunctionCall )*
+
+PropertyAccess::= "." Identifier
+FunctionCall  ::= "(" ArgumentList? ")"
+
+Primary       ::= Identifier
+                | Literal
+                | Grouping
+
+Grouping      ::= "(" Expression ")"
+
+ArgumentList  ::= Expression ( "," Expression )*
+
+Accessor      ::= Identifier ( PropertyAccess )*
+
+(* Control Flow / Context *)
+(* Example: on_points(sphere) { ... } *)
+ContextBlock  ::= "on_points" "(" Expression ")" "{" Statement* "}"
+
+(* Terminals *)
+Identifier    ::= [a-zA-Z_] [a-zA-Z0-9_]*
+
+Literal       ::= Number | Boolean | String
+Number        ::= [0-9]+ ( "." [0-9]+ )?
+Boolean       ::= "true" | "false"
+String        ::= '"' [^"]* '"'
+
+(* Comments *)
+Comment       ::= "//" [^\n]*

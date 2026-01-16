@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/kaljit/dev/flutter/math_reference/packages/blender_flutter_engine/build/_deps/googletest-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

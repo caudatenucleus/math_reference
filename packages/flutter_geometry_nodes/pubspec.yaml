@@ -1,0 +1,25 @@
+name: flutter_geometry_nodes
+description: UI Components for Blender Protocol
+version: 0.0.1
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vector_math: ^2.1.4
+  flutter_gpu: ^0.0.1
+
+  # Internal Packages
+  blender_flutter:
+    path: ../blender_flutter
+  linin_script:
+    path: ../linin_script
+  google_fonts: ^7.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0

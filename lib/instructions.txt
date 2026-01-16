@@ -1,0 +1,21 @@
+
+
+
+
+ 
+
+
+
+
+
+3. 
+
+
+Library Editor are Upper Left Top Tools. 
+Docs and Guides are Lower Left Top Tools. 
+
+In the Right, 
+
+Upper Top Tool is Search, Below it is Property Inspector. 
+
+The Viewport is in complete screen(Like Editor Space in IDEs). Deafultly when we open app, we see no panels opened(all panels are closed). We only see the 3D viewport centered in the middle of the screen. All the panels appear on top of our 3D Viewport, Remember Jetbrains Android Studio Modern UI Design for Panels. 

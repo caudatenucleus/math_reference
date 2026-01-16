@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -shared -Wl,--dependency-file=CMakeFiles/blender_core.dir/link.d -Wl,-soname,libblender_core.so -o libblender_core.so CMakeFiles/blender_core.dir/src/blender_core.cpp.o CMakeFiles/blender_core.dir/src/blender_culling.cpp.o CMakeFiles/blender_core.dir/src/blender_memory.cpp.o CMakeFiles/blender_core.dir/src/blender_render.cpp.o

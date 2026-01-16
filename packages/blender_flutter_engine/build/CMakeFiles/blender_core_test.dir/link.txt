@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/blender_core_test.dir/link.d CMakeFiles/blender_core_test.dir/test/blender_core_test.cc.o -o blender_core_test  -Wl,-rpath,/home/kaljit/dev/flutter/math_reference/packages/blender_flutter_engine/build libblender_core.so lib/libgtest_main.a lib/libgtest.a

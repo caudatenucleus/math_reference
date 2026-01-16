@@ -1,0 +1,361 @@
+Analyzing math_reference...                                     
+
+   info • Library names are not necessary • lib/core/content/content.dart:2:9 • unnecessary_library_name
+   info • Unnecessary braces in a string interpolation • lib/core/content/content_models.dart:272:31 • unnecessary_brace_in_string_interps
+   info • Unnecessary escape in string literal • lib/core/data/lessons_data.dart:324:5 • unnecessary_string_escapes
+   info • Library names are not necessary • lib/core/icons/icons.dart:2:9 • unnecessary_library_name
+   info • Library names are not necessary • lib/core/labels/labels.dart:2:9 • unnecessary_library_name
+   info • Library names are not necessary • lib/core/navigation/navigation.dart:2:9 • unnecessary_library_name
+   info • Library names are not necessary • lib/core/rendering/rendering.dart:2:9 • unnecessary_library_name
+   info • Library names are not necessary • lib/core/visualizers/visualizers.dart:2:9 • unnecessary_library_name
+   info • Import of a library in the 'lib/src' directory of another package • lib/main.dart:13:8 • implementation_imports
+   info • Unnecessary braces in a string interpolation • lib/screens/calculus/series_visualizer_screen.dart:85:70 • unnecessary_brace_in_string_interps
+   info • Unnecessary braces in a string interpolation • lib/screens/calculus/series_visualizer_screen.dart:101:64 • unnecessary_brace_in_string_interps
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:17:6 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:18:34 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:26:27 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:28:34 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:36:15 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:36:20 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:36:26 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:36:43 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:45:104 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:46:6 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:46:18 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:57:20 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:59:23 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:59:89 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:59:112 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:60:33 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:60:157 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:60:176 • unnecessary_string_escapes
+   info • Unnecessary escape in string literal • lib/screens/course/content/napkin_chapter_2.dart:60:193 • unnecessary_string_escapes
+   info • The private field _rotationY could be 'final' • lib/screens/course/modules/part7_quantum/bloch_sphere_visualizer.dart:20:10 • prefer_final_fields
+   info • The private field _groupOrder could be 'final' • lib/screens/course/modules/phase1_groups/coset_visualizer.dart:13:7 • prefer_final_fields
+   info • The variable name 'tableS3_corrected' isn't a lowerCamelCase identifier • lib/screens/course/modules/phase1_groups/small_group_explorer.dart:35:32 • non_constant_identifier_names
+   info • The private field _centerPoint could be 'final' • lib/screens/course/modules/phase7_calculus/taylor_series_visualizer.dart:19:10 • prefer_final_fields
+   info • The private field _showLabels could be 'final' • lib/screens/course/modules/phase9_alg_topology/simplicial_complex_visualizer.dart:33:8 • prefer_final_fields
+   info • Use interpolation to compose strings and values • lib/screens/course/napkin_reader_screen.dart:105:22 • prefer_interpolation_to_compose_strings
+   info • 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre • lib/screens/course/widgets/quiz_widget.dart:94:19 • deprecated_member_use
+   info • 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre • lib/screens/course/widgets/quiz_widget.dart:96:19 • deprecated_member_use
+   info • The private field _time could be 'final' • lib/screens/exponential/growth_decay_screen.dart:20:10 • prefer_final_fields
+   info • Angle brackets will be interpreted as HTML • lib/screens/geometry_nodes/core/geometry_context.dart:33:8 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • lib/screens/geometry_nodes/core/geometry_context.dart:33:57 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • lib/screens/geometry_nodes/core/geometry_context.dart:33:69 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • lib/screens/geometry_nodes/core/geometry_context.dart:448:43 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • lib/screens/geometry_nodes/core/geometry_context.dart:448:86 • unintended_html_in_doc_comment
+   info • Use interpolation to compose strings and values • lib/screens/geometry_nodes/core/geometry_context.dart:562:12 • prefer_interpolation_to_compose_strings
+   info • Parameters ''id' and 'name'' could be super parameters • lib/screens/geometry_nodes/core/object_nodes.dart:18:3 • use_super_parameters
+warning • The value of the field '_startDragPoint' isn't used • lib/screens/geometry_nodes/interaction/object_mode_manager.dart:26:12 • unused_field
+   info • Don't use 'BuildContext's across async gaps • lib/screens/geometry_nodes/node_graph_editor.dart:220:9 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps • lib/screens/geometry_nodes/node_graph_editor.dart:264:39 • use_build_context_synchronously
+   info • Don't use 'BuildContext's across async gaps • lib/screens/geometry_nodes/node_graph_editor.dart:267:7 • use_build_context_synchronously
+warning • This case is covered by the previous cases • lib/screens/geometry_nodes/node_graph_editor.dart:1492:7 • unreachable_switch_case
+warning • This case is covered by the previous cases • lib/screens/geometry_nodes/node_graph_editor.dart:1495:7 • unreachable_switch_case
+warning • This case is covered by the previous cases • lib/screens/geometry_nodes/node_graph_editor.dart:1498:7 • unreachable_switch_case
+   info • Statements in a for should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_painter.dart:352:39 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:851:17 • curly_braces_in_flow_control_structures
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1066:67 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1071:40 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1071:62 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1079:50 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1080:41 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1108:49 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1110:33 • unnecessary_non_null_assertion
+warning • The '!' will have no effect because the receiver can't be null • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1150:27 • unnecessary_non_null_assertion
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1166:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1168:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1170:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1471:11 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1478:11 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1645:7 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1650:7 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1655:7 • curly_braces_in_flow_control_structures
+warning • The value of the local variable 'nodes' isn't used • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1958:13 • unused_local_variable
+warning • The operand must be 'null', so the condition is always 'false' • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1966:9 • unnecessary_null_comparison
+warning • The operand must be 'null', so the condition is always 'false' • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:1982:9 • unnecessary_null_comparison
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:2687:35 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:2689:35 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:2691:35 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:2785:25 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:2791:25 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:5443:7 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/geometry_nodes/rendering/geometry_render_tab.dart:5445:7 • curly_braces_in_flow_control_structures
+   info • The private field _up could be 'final' • lib/screens/geometry_nodes/rendering/gpu_renderer.dart:37:11 • prefer_final_fields
+   info • Statements in a for should be enclosed in a block • lib/screens/geometry_nodes/rendering/gpu_renderer.dart:147:34 • curly_braces_in_flow_control_structures
+   info • Function literals shouldn't be passed to 'forEach' • lib/screens/geometry_nodes/widgets/attribute_viewer_panel.dart:32:21 • avoid_function_literals_in_foreach_calls
+   info • The private field _param2 could be 'final' • lib/screens/integration/area_library_screen.dart:19:10 • prefer_final_fields
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:78:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:146:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:147:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:148:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:165:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:166:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:167:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:175:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:176:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:177:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:185:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:186:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:187:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:196:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:215:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:226:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:240:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:250:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:279:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:280:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:281:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:290:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:291:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:299:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:300:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/area_library_screen.dart:301:21 • unnecessary_underscores
+   info • Use a 'SizedBox' to add whitespace to a layout • lib/screens/integration/derivative_visualizer_screen.dart:256:15 • sized_box_for_whitespace
+warning • A value for optional parameter 'visible' isn't ever given • lib/screens/integration/function_grapher_screen.dart:556:10 • unused_element_parameter
+   info • The private field _lowerBound could be 'final' • lib/screens/integration/riemann_sum_screen.dart:18:10 • prefer_final_fields
+   info • The private field _upperBound could be 'final' • lib/screens/integration/riemann_sum_screen.dart:19:10 • prefer_final_fields
+   info • Unnecessary use of multiple underscores • lib/screens/integration/volumes_library_screen.dart:92:21 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/volumes_library_screen.dart:93:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/volumes_library_screen.dart:94:23 • unnecessary_underscores
+   info • Unnecessary use of multiple underscores • lib/screens/integration/volumes_library_screen.dart:230:23 • unnecessary_underscores
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/formula_explorer_screen.dart:1026:7 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/formula_explorer_screen.dart:1028:7 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/lesson_viewer_screen.dart:1287:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/lesson_viewer_screen.dart:1289:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/lesson_viewer_screen.dart:1360:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/lesson_viewer_screen.dart:1362:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/lesson_viewer_screen.dart:1411:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/learn/lesson_viewer_screen.dart:1413:9 • curly_braces_in_flow_control_structures
+   info • Unnecessary use of multiple underscores • lib/screens/napkin/chapter_screen.dart:93:39 • unnecessary_underscores
+   info • Dangling library doc comment • lib/screens/napkin/data/napkin_data.dart:2:1 • dangling_library_doc_comments
+   info • The private field _nValue could be 'final' • lib/screens/napkin/visualizers/cauchy_sequence_visualizer.dart:17:7 • prefer_final_fields
+   info • 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre • lib/screens/napkin/visualizers/cauchy_sequence_visualizer.dart:120:15 • deprecated_member_use
+   info • 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre • lib/screens/napkin/visualizers/compactness_visualizer.dart:132:11 • deprecated_member_use
+   info • The private field _centerY could be 'final' • lib/screens/napkin/visualizers/contour_integral_visualizer.dart:21:10 • prefer_final_fields
+   info • The private field _pointA could be 'final' • lib/screens/napkin/visualizers/epsilon_delta_visualizer.dart:17:10 • prefer_final_fields
+   info • The private field _crossY could be 'final' • lib/screens/napkin/visualizers/gradient_field_visualizer.dart:19:10 • prefer_final_fields
+   info • The private field _visibleTerms could be 'final' • lib/screens/napkin/visualizers/sequence_convergence_visualizer.dart:22:7 • prefer_final_fields
+   info • Statements in an if should be enclosed in a block • lib/screens/node_editor/node_editor_screen.dart:66:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/node_editor/node_editor_screen.dart:68:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/node_editor/node_editor_screen.dart:70:9 • curly_braces_in_flow_control_structures
+   info • The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' • lib/screens/node_editor/node_model.dart:1:8 • unnecessary_import
+   info • The import of 'package:math_reference/core/labels/label_registry.dart' is unnecessary because all of the used elements are also provided by the import of '../../../core/labels/labels.dart' • lib/screens/shell/widgets/label_panel.dart:4:8 • unnecessary_import
+warning • The value of the local variable 'size2' isn't used • lib/screens/shell/widgets/split_view.dart:49:15 • unused_local_variable
+   info • The private field _param3 could be 'final' • lib/screens/simulations/simulations_hub_screen.dart:416:10 • prefer_final_fields
+   info • Statements in an if should be enclosed in a block • lib/screens/simulations/simulations_hub_screen.dart:968:9 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/simulations/simulations_hub_screen.dart:970:9 • curly_braces_in_flow_control_structures
+   info • The variable name 'P0' isn't a lowerCamelCase identifier • lib/screens/simulations/simulations_hub_screen.dart:1270:11 • non_constant_identifier_names
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/inverse_trig_screen.dart:205:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/inverse_trig_screen.dart:213:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/inverse_trig_screen.dart:221:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/inverse_trig_screen.dart:229:33 • curly_braces_in_flow_control_structures
+   info • The private field _visibleFunctions could be 'final' • lib/screens/trigonometry/trig_functions_screen.dart:19:15 • prefer_final_fields
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/trig_waves_screen.dart:183:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/trig_waves_screen.dart:185:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/trig_waves_screen.dart:187:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/trig_waves_screen.dart:189:33 • curly_braces_in_flow_control_structures
+   info • Statements in an if should be enclosed in a block • lib/screens/trigonometry/trig_waves_screen.dart:191:33 • curly_braces_in_flow_control_structures
+   info • The private field _showTrail could be 'final' • lib/screens/visualizations/lorenz_attractor_screen.dart:32:8 • prefer_final_fields
+   info • The private field _trailLength could be 'final' • lib/screens/visualizations/lorenz_attractor_screen.dart:33:7 • prefer_final_fields
+   info • Unnecessary braces in a string interpolation • lib/widgets/interactive_equation.dart:989:30 • unnecessary_brace_in_string_interps
+   info • Don't invoke 'print' in production code • packages/blender_flutter/lib/blender_flutter.dart:21:5 • avoid_print
+   info • Don't invoke 'print' in production code • packages/blender_flutter/lib/src/bridge/live_link_server.dart:16:7 • avoid_print
+   info • Don't invoke 'print' in production code • packages/blender_flutter/lib/src/bridge/live_link_server.dart:22:13 • avoid_print
+   info • Don't invoke 'print' in production code • packages/blender_flutter/lib/src/bridge/live_link_server.dart:26:11 • avoid_print
+   info • Don't invoke 'print' in production code • packages/blender_flutter/lib/src/bridge/live_link_server.dart:33:7 • avoid_print
+   info • The constant name 'BLENDER_TYPE_UNKNOWN' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:12:11 • constant_identifier_names
+   info • The constant name 'BLENDER_TYPE_MESH_OBJECT' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:13:11 • constant_identifier_names
+   info • The constant name 'BLENDER_TYPE_MATH_EXPR' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:14:11 • constant_identifier_names
+warning • The declaration '_lib' isn't referenced • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:17:22 • unused_element
+   info • The type name '_c_blender_entity_get_type' isn't an UpperCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:23:9 • camel_case_types
+warning • The declaration '_c_blender_entity_get_type' isn't referenced • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:23:9 • unused_element
+   info • The type name '_dart_blender_entity_get_type' isn't an UpperCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:24:9 • camel_case_types
+   info • The type name '_c_blender_mesh_get_verts_ptr' isn't an UpperCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:26:9 • camel_case_types
+warning • The declaration '_c_blender_mesh_get_verts_ptr' isn't referenced • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:26:9 • unused_element
+   info • The type name '_dart_blender_mesh_get_verts_ptr' isn't an UpperCamelCase identifier • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:28:9 • camel_case_types
+warning • The value of the field '_blenderGetType' isn't used • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:42:38 • unused_field
+warning • The value of the field '_blenderGetVerts' isn't used • packages/blender_flutter/lib/src/ffi/blender_bindings.dart:43:41 • unused_field
+warning • Unused import: 'package:ffi/ffi.dart' • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:3:8 • unused_import
+   info • The variable name '_blender_arena_init' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:10:14 • non_constant_identifier_names
+   info • The variable name 'blender_arena_init' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:14:8 • non_constant_identifier_names
+   info • The variable name 'size_bytes' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:14:31 • non_constant_identifier_names
+   info • The variable name '_blender_arena_reset' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:19:14 • non_constant_identifier_names
+   info • The variable name 'blender_arena_reset' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:22:8 • non_constant_identifier_names
+   info • The variable name '_blender_entity_get_type' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:27:14 • non_constant_identifier_names
+   info • The variable name 'blender_entity_get_type' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:31:8 • non_constant_identifier_names
+   info • The variable name '_blender_get_render_packet' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:36:14 • non_constant_identifier_names
+   info • The variable name 'blender_get_render_packet' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:40:17 • non_constant_identifier_names
+   info • The variable name '_blender_query_visible' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:45:14 • non_constant_identifier_names
+   info • The variable name 'blender_query_visible' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:49:8 • non_constant_identifier_names
+   info • The variable name 'view_proj_matrix' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:49:45 • non_constant_identifier_names
+   info • The variable name '_blender_swap_render_state' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:54:14 • non_constant_identifier_names
+   info • The variable name 'blender_swap_render_state' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:58:8 • non_constant_identifier_names
+   info • The variable name '_blender_mesh_get_vert_count' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:63:14 • non_constant_identifier_names
+   info • The variable name 'blender_mesh_get_vert_count' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:67:7 • non_constant_identifier_names
+   info • The variable name 'mesh_entity' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:67:49 • non_constant_identifier_names
+   info • The variable name '_blender_mesh_get_index_count' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:72:14 • non_constant_identifier_names
+   info • The variable name 'blender_mesh_get_index_count' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:76:7 • non_constant_identifier_names
+   info • The variable name 'mesh_entity' isn't a lowerCamelCase identifier • packages/blender_flutter/lib/src/ffi/generated_bindings.dart:76:50 • non_constant_identifier_names
+warning • Unused import: 'dart:ffi' • packages/blender_flutter/test/ffi_safety_test.dart:1:8 • unused_import
+warning • The value of the local variable 'bridge' isn't used • packages/blender_flutter/test/ffi_safety_test.dart:15:13 • unused_local_variable
+warning • Unused import: 'dart:ffi' • packages/blender_flutter/test/linin_execution_test.dart:1:8 • unused_import
+warning • Unused import: 'package:blender_flutter/src/ffi/blender_bindings.dart' • packages/blender_flutter/test/linin_execution_test.dart:3:8 • unused_import
+   info • Don't invoke 'print' in production code • packages/blender_flutter/tools/generate_bindings.dart:7:5 • avoid_print
+   info • Don't invoke 'print' in production code • packages/blender_flutter/tools/generate_bindings.dart:62:3 • avoid_print
+   info • Angle brackets will be interpreted as HTML • packages/flutter_geometry_nodes/lib/core/geometry_context.dart:33:8 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • packages/flutter_geometry_nodes/lib/core/geometry_context.dart:33:57 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • packages/flutter_geometry_nodes/lib/core/geometry_context.dart:33:69 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • packages/flutter_geometry_nodes/lib/core/geometry_context.dart:440:43 • unintended_html_in_doc_comment
+   info • Angle brackets will be interpreted as HTML • packages/flutter_geometry_nodes/lib/core/geometry_context.dart:440:86 • unintended_html_in_doc_comment
+   info • Use interpolation to compose strings and values • packages/flutter_geometry_nodes/lib/core/geometry_context.dart:554:12 • prefer_interpolation_to_compose_strings
+warning • The value of the field '_transpiler' isn't used • packages/flutter_geometry_nodes/lib/editor/blender_code_editor.dart:26:25 • unused_field
+   info • Parameter 'text' could be a super parameter • packages/flutter_geometry_nodes/lib/editor/blender_code_editor.dart:94:3 • use_super_parameters
+warning • Unused import: 'dart:typed_data' • packages/flutter_geometry_nodes/lib/viewport/blender_viewport.dart:2:8 • unused_import
+warning • The value of the field '_projMatrix' isn't used • packages/flutter_geometry_nodes/lib/viewport/blender_viewport.dart:59:14 • unused_field
+   info • Don't invoke 'print' in production code • packages/linin_script/test/linin_fuzz_test.dart:44:7 • avoid_print
+   info • Use interpolation to compose strings and values • packages/linin_script/test/linin_fuzz_test.dart:48:33 • prefer_interpolation_to_compose_strings
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/icons/math_icons_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/icons/math_icons_golden_test.dart:61:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/icons/math_icons_golden_test.dart:90:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/icons/math_icons_golden_test.dart:119:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/labels/user_label_manager_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/labels/user_label_manager_golden_test.dart:61:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/core/labels/user_label_manager_golden_test.dart:90:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/main_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/calculus/diff_eq_visualizer_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/calculus/limits_visualizer_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/calculus/series_visualizer_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/calculus/volumes_visualizer_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/course_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/part7_quantum/bloch_sphere_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/part7_quantum/quantum_circuit_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/part7_quantum/quantum_mechanics_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase10_category/category_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase11_diff_geom/tangent_space_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase12_alg_geom/variety_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase13_set_theory/ordinal_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/bijection_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/cayley_graph_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/coset_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/group_action_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/group_axioms_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/group_presentation_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/isomorphism_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/quotient_group_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/s3_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/small_group_explorer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase1_groups/subgroup_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase2_metrics/metric_ball_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase2_metrics/sequence_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase3_linear/basis_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase3_linear/determinant_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase3_linear/eigen_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase3_linear/vector_transformation_visualizer_golden_test.dart:32:9 • avoid_print
+warning • Duplicate import • test/generated_goldens/screens/course/modules/phase4_rings/ring_theory_basics_screen_golden_test.dart:5:8 • duplicate_import
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase4_rings/ring_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase5_topology/gluing_diagram_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase5_topology/path_homotopy_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase6_complex/conformal_mapping_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase7_calculus/riemann_sum_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase7_calculus/taylor_series_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase8_number_theory/gaussian_integers_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/modules/phase9_alg_topology/simplicial_complex_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/course/widgets/quiz_widget_golden_test.dart:36:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/erasure/erasure_lab_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/exponential/damped_oscillation_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/exponential/growth_decay_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/games/formula_matcher_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/geometry_nodes/geometry_viewport_panel_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/geometry_nodes/node_graph_editor_golden_test.dart:40:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/geometry_nodes/widgets/performance_overlay_golden_test.dart:40:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/history/timeline_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/home/category_detail_screen_golden_test.dart:42:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/hyperbolic/catenary_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/hyperbolic/hyperbolic_comparison_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/area_library_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/by_parts_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/derivative_visualizer_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/function_grapher_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/partial_fractions_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/riemann_sum_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/substitution_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/integration/volumes_library_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/learn/all_formulas_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/learn/formula_explorer_screen_golden_test.dart:30:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/learn/formula_explorer_screen_golden_test.dart:69:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/learn/learn_hub_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/learn/lesson_viewer_screen_golden_test.dart:44:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/chapter_screen_golden_test.dart:40:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/label_filtered_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/napkin_home_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/section_screen_golden_test.dart:44:7 • avoid_print
+warning • Unused import: 'package:math_reference/core/labels/label.dart' • test/generated_goldens/screens/napkin/subject_screen_golden_test.dart:5:8 • unused_import
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/subject_screen_golden_test.dart:40:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/category_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/cauchy_sequence_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/compactness_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/complex_plane_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/conformal_map_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/connected_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/contour_integral_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/double_integral_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/epsilon_delta_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/gradient_field_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/gram_schmidt_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/inner_product_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/metric_ball_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/number_theory_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/ode_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/pde_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/phase_portrait_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/probability_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/sequence_convergence_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/vector_field_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/visualizer_wrapper_golden_test.dart:38:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/napkin/visualizers/zn_group_visualizer_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/node_editor/node_editor_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/radicals/hyperbola_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/radicals/sqrt_2au_u2_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/radicals/sqrt_sum_squares_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/app_shell_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/activity_bar_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/app_header_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/content_area_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/filter_dialog_golden_test.dart:35:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/label_panel_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/library_sidebar_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/resizable_container_golden_test.dart:35:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/right_activity_bar_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/search_dialog_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/search_panel_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/split_view_golden_test.dart:34:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/shell/widgets/status_bar_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/simulations/simulations_hub_screen_golden_test.dart:29:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/simulations/simulations_hub_screen_golden_test.dart:68:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/trigonometry/inverse_trig_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/trigonometry/six_trig_functions_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/trigonometry/trig_functions_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/trigonometry/trig_identity_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/trigonometry/trig_waves_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/trigonometry/unit_circle_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/visualizations/lorenz_attractor_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/screens/visualizations/shader_demo_screen_golden_test.dart:32:9 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/widgets/animated_background_golden_test.dart:31:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/widgets/interactive_equation_golden_test.dart:36:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/widgets/interactive_equation_golden_test.dart:75:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/widgets/interactive_graph_golden_test.dart:29:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/widgets/math_formula_card_golden_test.dart:34:7 • avoid_print
+   info • Don't invoke 'print' in production code • test/generated_goldens/widgets/parameter_slider_golden_test.dart:37:7 • avoid_print
+warning • The value of the local variable 'attrInput' isn't used • test/geometry_nodes/attribute_propagation_test.dart:33:13 • unused_local_variable
+warning • Unused import: 'package:vector_math/vector_math_64.dart' • test/geometry_nodes/attribute_viewer_golden_test.dart:3:8 • unused_import
+   info • Don't invoke 'print' in production code • test/geometry_nodes/benchmarks/graph_benchmark_test.dart:46:5 • avoid_print
+   info • Don't invoke 'print' in production code • test/geometry_nodes/benchmarks/graph_benchmark_test.dart:49:5 • avoid_print
+   info • The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter_test/flutter_test.dart' • test/geometry_nodes/core/serialization_test.dart:5:8 • unnecessary_import
+   info • The import of 'package:flutter/material.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter_test/flutter_test.dart' • test/geometry_nodes/core/undo_redo_test.dart:1:8 • unnecessary_import
+warning • Unused import: 'package:vector_math/vector_math_64.dart' • test/geometry_nodes/curve_generation_test.dart:2:8 • unused_import
+warning • Unused import: 'package:vector_math/vector_math_64.dart' • test/geometry_nodes/instancing_workflow_test.dart:2:8 • unused_import
+warning • Unused import: 'package:vector_math/vector_math_64.dart' • test/geometry_nodes/node_evaluator_test.dart:2:8 • unused_import
+   info • Use 'isNotEmpty' instead of 'length' to test whether the collection is empty • test/geometry_nodes/simulation/ca_all_rules_test.dart:47:14 • prefer_is_empty
+
+357 issues found. (ran in 1.8s)
