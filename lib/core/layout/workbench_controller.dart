@@ -63,7 +63,7 @@ class WorkbenchController extends ChangeNotifier {
         id: 'editor',
         title: 'Editor',
         icon: Icons.code,
-        position: WorkbenchPosition.leftTopUpper,
+        position: WorkbenchPosition.leftTopLower, // Second slot on Left Top
       ),
     );
     registerTool(
@@ -71,7 +71,7 @@ class WorkbenchController extends ChangeNotifier {
         id: 'docs',
         title: 'Docs',
         icon: Icons.description,
-        position: WorkbenchPosition.leftTopLower,
+        position: WorkbenchPosition.leftBottomUpper, // Move docs down
       ),
     );
     registerTool(
@@ -79,7 +79,7 @@ class WorkbenchController extends ChangeNotifier {
         id: 'guides',
         title: 'Guides',
         icon: Icons.help_outline,
-        position: WorkbenchPosition.leftTopLower,
+        position: WorkbenchPosition.leftBottomUpper,
       ),
     );
 
@@ -89,7 +89,7 @@ class WorkbenchController extends ChangeNotifier {
         id: 'terminal',
         title: 'Terminal',
         icon: Icons.terminal,
-        position: WorkbenchPosition.leftBottomUpper,
+        position: WorkbenchPosition.leftBottomLower,
       ),
     );
     registerTool(
@@ -111,9 +111,13 @@ class WorkbenchController extends ChangeNotifier {
       ),
     );
 
-    // Default state: All closed as requested
+    // Set default active tools as requested
     _activeTools.clear();
-    _proportions.clear(); // Clear to use dynamic defaults calculated in builder
+    _activeTools[WorkbenchPosition.leftTopUpper] = 'library';
+    _activeTools[WorkbenchPosition.leftTopLower] = 'editor';
+    _activeTools[WorkbenchPosition.rightTopUpper] = 'properties';
+
+    _proportions.clear();
   }
 
   void registerTool(ToolWindow tool) {
@@ -180,7 +184,8 @@ class WorkbenchController extends ChangeNotifier {
   // Logic: Should LT Upper be split horizontally?
   bool get isLeftTopSplit =>
       _activeTools[WorkbenchPosition.leftTopUpper] != null &&
-      _activeTools[WorkbenchPosition.leftBottomUpper] != null;
+      _activeTools[WorkbenchPosition.leftBottomUpper] !=
+          null; // actually logic needs check
 
   Future<void> loadState() async {
     final prefs = await SharedPreferences.getInstance();

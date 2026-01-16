@@ -1,0 +1,26 @@
+Launching lib/main.dart on Linux in debug mode...
+Building Linux application...                                   
+✓ Built build/linux/x64/debug/bundle/math_reference
+
+(com.example.math_reference:135612): Atk-CRITICAL **: 23:54:50.576: atk_socket_embed: assertion 'plug_id != NULL' failed
+Gdk-Message: 23:54:50.614: Unable to load  from the cursor theme
+⚠️ Failed to load shader "bioluminescent" at assets/shaders/bioluminescent.frag: Exception: Asset 'assets/shaders/bioluminescent.frag' does not contain any shader data.
+INFO: 2026-01-16 23:54:50.929392: BlenderEngine C++ System Initialized
+SEVERE: 2026-01-16 23:54:50.939054: Failed to start LiveLink Server
+Error: SocketException: Failed to create server socket (OS Error: Address already in use, errno = 98), address = 0.0.0.0, port = 8080
+INFO: 2026-01-16 23:54:50.939620: Blender LiveLink Server running on port 8080
+Syncing files to device Linux...                                    50ms
+
+Flutter run key commands.
+r Hot reload. 🔥🔥🔥
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on Linux is available at: http://127.0.0.1:42781/OExFujUIVds=/
+The Flutter DevTools debugger and profiler on Linux is available at: http://127.0.0.1:42781/OExFujUIVds=/devtools/?uri=ws://127.0.0.1:42781/OExFujUIVds=/ws
+SyncManager: Uploading mesh with 24 vertices
+SyncManager: Uploading mesh with 24 vertices
+Lost connection to device.

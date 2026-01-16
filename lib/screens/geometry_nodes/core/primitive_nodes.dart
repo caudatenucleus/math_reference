@@ -132,12 +132,13 @@ class PlaneNode extends GeometryNode {
     final vertsX = (inputs['verts_x'] as num?)?.toInt() ?? 2;
     final vertsY = (inputs['verts_y'] as num?)?.toInt() ?? 2;
 
-    return GeoMesh.grid(
+    final mesh = GeoMesh.grid(
       sizeX: sizeX,
       sizeY: sizeY,
       verticesX: vertsX,
       verticesY: vertsY,
     );
+    return {'mesh': mesh, 'uv_map': mesh.attributes['uv']};
   }
 }
 
@@ -176,6 +177,12 @@ class UVSphereNode extends GeometryNode {
             type: SocketType.geometry,
             isInput: false,
           ),
+          NodeSocket(
+            id: 'uv_map',
+            name: 'UV Map',
+            type: SocketType.vector,
+            isInput: false,
+          ),
         ],
       );
 
@@ -188,7 +195,12 @@ class UVSphereNode extends GeometryNode {
     final rings = (inputs['rings'] as num?)?.toInt() ?? 16;
     final radius = (inputs['radius'] as num?)?.toDouble() ?? 1.0;
 
-    return GeoMesh.uvSphere(segments: segments, rings: rings, radius: radius);
+    final mesh = GeoMesh.uvSphere(
+      segments: segments,
+      rings: rings,
+      radius: radius,
+    );
+    return {'mesh': mesh, 'uv_map': mesh.attributes['uv']};
   }
 }
 
@@ -268,6 +280,12 @@ class CylinderNode extends GeometryNode {
             isInput: false,
           ),
           NodeSocket(
+            id: 'uv_map',
+            name: 'UV Map',
+            type: SocketType.vector,
+            isInput: false,
+          ),
+          NodeSocket(
             id: 'top',
             name: 'Top',
             type: SocketType.geometry,
@@ -296,7 +314,13 @@ class CylinderNode extends GeometryNode {
     final vertices = (inputs['vertices'] as num?)?.toInt() ?? 32;
     final radius = (inputs['radius'] as num?)?.toDouble() ?? 1.0;
     final depth = (inputs['depth'] as num?)?.toDouble() ?? 2.0;
-    return GeoMesh.cylinder(vertices: vertices, radius: radius, depth: depth);
+
+    final mesh = GeoMesh.cylinder(
+      vertices: vertices,
+      radius: radius,
+      depth: depth,
+    );
+    return {'mesh': mesh, 'uv_map': mesh.attributes['uv']};
   }
 }
 
@@ -342,8 +366,15 @@ class ConeNode extends GeometryNode {
             type: SocketType.geometry,
             isInput: false,
           ),
+          NodeSocket(
+            id: 'uv_map',
+            name: 'UV Map',
+            type: SocketType.vector,
+            isInput: false,
+          ),
         ],
       );
+
   @override
   Future<dynamic> execute(
     Map<String, dynamic> inputs,
@@ -353,12 +384,14 @@ class ConeNode extends GeometryNode {
     final radiusTop = (inputs['radius_top'] as num?)?.toDouble() ?? 0.0;
     final radiusBottom = (inputs['radius_bottom'] as num?)?.toDouble() ?? 1.0;
     final depth = (inputs['depth'] as num?)?.toDouble() ?? 2.0;
-    return GeoMesh.cone(
+
+    final mesh = GeoMesh.cone(
       vertices: vertices,
       radiusTop: radiusTop,
       radiusBottom: radiusBottom,
       depth: depth,
     );
+    return {'mesh': mesh, 'uv_map': mesh.attributes['uv']};
   }
 }
 
@@ -404,6 +437,12 @@ class TorusNode extends GeometryNode {
             type: SocketType.geometry,
             isInput: false,
           ),
+          NodeSocket(
+            id: 'uv_map',
+            name: 'UV Map',
+            type: SocketType.vector,
+            isInput: false,
+          ),
         ],
       );
   @override
@@ -415,12 +454,14 @@ class TorusNode extends GeometryNode {
     final minorSegments = (inputs['minor_segments'] as num?)?.toInt() ?? 12;
     final majorRadius = (inputs['major_radius'] as num?)?.toDouble() ?? 1.0;
     final minorRadius = (inputs['minor_radius'] as num?)?.toDouble() ?? 0.25;
-    return GeoMesh.torus(
+
+    final mesh = GeoMesh.torus(
       majorSegments: majorSegments,
       minorSegments: minorSegments,
       majorRadius: majorRadius,
       minorRadius: minorRadius,
     );
+    return {'mesh': mesh, 'uv_map': mesh.attributes['uv']};
   }
 }
 

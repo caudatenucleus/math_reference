@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:io'; // Platform check
 import 'package:flutter/services.dart'; // For HardwareKeyboard
 import 'package:flutter/gestures.dart'; // For PointerEvents
+import 'package:provider/provider.dart';
 import 'dart:ui' as ui;
 import 'package:vector_math/vector_math_64.dart'
     hide Colors; // Avoid conflict with Material Colors
@@ -20,6 +21,7 @@ import '../widgets/performance_overlay.dart';
 import '../interaction/object_mode_manager.dart';
 import '../interaction/hierarchy_manager.dart';
 import '../core/object_nodes.dart';
+import '../../../../core/selection/selection_manager.dart';
 
 enum _GizmoHandle {
   none,
@@ -69,14 +71,15 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
   late ObjectModeManager _objectModeManager;
   late HierarchyManager _hierarchyManager;
 
-  GeoMesh? _mesh;
-  GeoPoints? _points;
+  List<GeoMesh> _meshes = [];
+  List<GeoPoints> _pointClouds = [];
+  List<GeoInstances> _instances = []; // New
+  bool _isLoading = false;
   // Previously cached screen geometry, now handled by Painter in world space
   // Float32List? _gridVertices;
   // Float32List? _axesVertices;
   // Map<String, Float32List>? _sceneGizmos;
 
-  bool _isLoading = false;
   Size? _viewportSize;
 
   RenderMode _renderMode = RenderMode.solid;
@@ -93,7 +96,12 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
   bool _showAxisZ = true;
 
   // Viewport Mode
-  _ViewportMode _viewportMode = _ViewportMode.object;
+  // Viewport Mode managed by SelectionManager
+  // Helpers
+  InteractionMode get _interactionMode =>
+      context.read<SelectionManager>().interactionMode;
+  ElementSelectionMode get _elementMode =>
+      context.read<SelectionManager>().elementMode;
 
   // Transform Settings
   _TransformOrientation _orientation = _TransformOrientation.global;
@@ -316,6 +324,7 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
 
   void _onTreeChanged() {
     if (mounted) {
+      print("GeometryRenderTab _onTreeChanged called!");
       _runRender(_viewportSize ?? Size(100, 100), widget.tree);
     }
   }
@@ -377,23 +386,44 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
 
       if (mounted) {
         setState(() {
-          if (result is GeoMesh) {
-            _mesh = result;
-            _points = null;
-            primitiveCount = result.vertexCount;
-            memoryEstimate =
-                (result.vertexCount * 12) + (result.colors.length * 4);
+          _meshes.clear();
+          _pointClouds.clear();
+          _instances.clear();
+
+          if (result is List) {
+            for (final item in result) {
+              if (item is GeoMesh)
+                _meshes.add(item);
+              else if (item is GeoPoints)
+                _pointClouds.add(item);
+              else if (item is GeoInstances)
+                _instances.add(item);
+            }
+          } else if (result is GeoMesh) {
+            _meshes.add(result);
           } else if (result is GeoPoints) {
-            _mesh = null;
-            _points = result;
-            primitiveCount = result.count;
-            memoryEstimate =
-                (result.count * 12) +
-                (result.attributes.length * result.count * 12); // Rough
-          } else {
-            _mesh = null;
-            _points = null;
+            _pointClouds.add(result);
+          } else if (result is GeoInstances) {
+            _instances.add(result);
           }
+
+          primitiveCount = 0;
+          memoryEstimate = 0;
+
+          for (final m in _meshes) {
+            primitiveCount += m.vertexCount;
+            memoryEstimate += (m.vertexCount * 12) + (m.colors.length * 4);
+          }
+          for (final p in _pointClouds) {
+            primitiveCount += p.count;
+            memoryEstimate += (p.count * 12);
+          }
+          for (final i in _instances) {
+            primitiveCount += i.count * i.referenceMesh.vertexCount;
+            // Shared mesh data, lightweight instance transforms
+            memoryEstimate += (i.count * 64);
+          }
+
           _isLoading = false;
 
           // Update Metrics
@@ -432,6 +462,10 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
         });
       }
     }
+
+    // Ensure we are mounted before using context
+    if (!mounted) return KeyEventResult.ignored;
+    // Watch/Read logic handles updates, but here we just read specific state if needed.
 
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
 
@@ -600,16 +634,33 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
       else if (logicalKey == LogicalKeyboardKey.tab) {
         // Only toggle mode if the viewport has direct focus (not editing text)
         if (_viewportFocus.hasPrimaryFocus) {
-          if (_viewportMode == _ViewportMode.object) {
-            _viewportMode = _ViewportMode.edit;
+          final sel = context.read<SelectionManager>();
+          if (sel.interactionMode == InteractionMode.object) {
+            sel.interactionMode = InteractionMode.edit;
           } else {
-            _viewportMode = _ViewportMode.object;
+            sel.interactionMode = InteractionMode.object;
           }
           handled = true;
         }
       }
+      // --- SELECTION ELEMENT MODE (1, 2, 3) ---
+      else if (logicalKey == LogicalKeyboardKey.digit1) {
+        context.read<SelectionManager>().elementMode =
+            ElementSelectionMode.vertex;
+        handled = true;
+      } else if (logicalKey == LogicalKeyboardKey.digit2) {
+        context.read<SelectionManager>().elementMode =
+            ElementSelectionMode.edge;
+        handled = true;
+      } else if (logicalKey == LogicalKeyboardKey.digit3) {
+        context.read<SelectionManager>().elementMode =
+            ElementSelectionMode.face;
+        handled = true;
+      }
       // --- OBJECT TRANSFORMATION (G, R, S) ---
-      else if (_isObjectSelected && _viewportMode == _ViewportMode.object) {
+      else if (_isObjectSelected &&
+          context.read<SelectionManager>().interactionMode ==
+              InteractionMode.object) {
         // Delegate to ObjectModeManager
         // Map G/R/S to startTransform
         if (_objectModeManager.handleKeyEvent(event)) {
@@ -872,6 +923,51 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
         _startGizmoHit = _transformStartTranslation;
       }
     });
+  }
+
+  String _getTransformStatusText() {
+    String opName = '';
+    switch (_currentOperation) {
+      case _TransformOperation.translate:
+        opName = 'Translate';
+        break;
+      case _TransformOperation.rotate:
+        opName = 'Rotate';
+        break;
+      case _TransformOperation.scale:
+        opName = 'Scale';
+        break;
+      default:
+        return '';
+    }
+
+    String axisInfo = '';
+    if (_lockedAxis != _TransformAxis.none) {
+      axisInfo = ' among ${_getAxisLabel(_lockedAxis)}';
+    } else if (_constraintPlaneNormal != null) {
+      if (_constraintPlaneNormal!.x.abs() > 0.9)
+        axisInfo = ' on YZ Plane';
+      else if (_constraintPlaneNormal!.y.abs() > 0.9)
+        axisInfo = ' on XZ Plane';
+      else
+        axisInfo = ' on XY Plane';
+    }
+
+    // TODO: Add actual values (delta) here if available
+    return '$opName$axisInfo';
+  }
+
+  String _getAxisLabel(_TransformAxis axis) {
+    switch (axis) {
+      case _TransformAxis.x:
+        return 'X';
+      case _TransformAxis.y:
+        return 'Y';
+      case _TransformAxis.z:
+        return 'Z';
+      default:
+        return '';
+    }
   }
 
   void _confirmTransform() {
@@ -1843,7 +1939,15 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
 
     // RMB: Selection
     if (event.buttons == kSecondaryMouseButton) {
-      _handleObjectClick(event.localPosition);
+      final sel = context.read<SelectionManager>();
+      if (sel.interactionMode == InteractionMode.object) {
+        _handleObjectClick(event.localPosition);
+      } else {
+        _handleElementClick(
+          event.localPosition,
+          isShiftPressed: isShiftPressed,
+        );
+      }
       return;
     }
 
@@ -1930,7 +2034,8 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
   void _handleObjectClick(Offset screenPos) {
     if (_viewportSize == null) return;
 
-    if (_viewportSize == null || _mesh == null) return;
+    if (_viewportSize == null || _meshes.isEmpty) return;
+    final _mesh = _meshes.first;
     final size = _viewportSize!;
 
     // Create view and projection matrices
@@ -2094,6 +2199,169 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
       setState(() {
         _currentWorldMousePos = intersection;
       });
+    }
+  }
+
+  /// Handle click for element selection (Vertex, Edge, Face)
+  void _handleElementClick(Offset screenPos, {bool isShiftPressed = false}) {
+    if (_viewportSize == null || _meshes.isEmpty) return;
+    final _mesh = _meshes.first;
+    final size = _viewportSize!;
+
+    // 1. Ray Casting Setup
+    final up = Vector3(0, 1, 0);
+    final viewMatrix = makeViewMatrix(_cameraPosition, _cameraTarget, up);
+
+    final Matrix4 projMatrix;
+    if (_isOrthographic) {
+      final distance = (_cameraPosition - _cameraTarget).length;
+      final orthoSize = distance * 0.5;
+      final aspect = size.width / size.height;
+      projMatrix = makeOrthographicMatrix(
+        -orthoSize * aspect,
+        orthoSize * aspect,
+        -orthoSize,
+        orthoSize,
+        0.1,
+        100.0,
+      );
+    } else {
+      projMatrix = makePerspectiveMatrix(
+        radians(60.0),
+        size.width / size.height,
+        0.1,
+        100.0,
+      );
+    }
+
+    final (rayOrigin, rayDirection) = RayUtils.screenToWorldRay(
+      screenX: screenPos.dx,
+      screenY: screenPos.dy,
+      screenWidth: size.width,
+      screenHeight: size.height,
+      viewMatrix: viewMatrix,
+      projMatrix: projMatrix,
+    );
+
+    // 2. Transform Ray to Model Space
+    TransformNode? transformNode;
+    try {
+      transformNode =
+          widget.tree.nodes.values.firstWhere((n) => n is TransformNode)
+              as TransformNode?;
+    } catch (_) {}
+
+    Matrix4 modelMatrix = Matrix4.identity();
+    if (transformNode != null &&
+        transformNode.runtimeWorldMatrix != Matrix4.identity()) {
+      modelMatrix = transformNode.runtimeWorldMatrix;
+    } else if (transformNode != null) {
+      final t =
+          (transformNode.inputs
+                  .firstWhere((s) => s.id == 'in_translation')
+                  .value
+              as Vector3);
+      final r =
+          (transformNode.inputs.firstWhere((s) => s.id == 'in_rotation').value
+              as Quaternion);
+      final s =
+          (transformNode.inputs.firstWhere((s) => s.id == 'in_scale').value
+              as Vector3);
+
+      final T = Matrix4.translation(t);
+      final R = Matrix4.identity()..setRotation(r.asRotationMatrix());
+      final S = Matrix4.diagonal3(s);
+      modelMatrix = T * R * S;
+    }
+
+    final invModelMatrix = Matrix4.copy(modelMatrix)..invert();
+    final rayOriginModel = invModelMatrix.transform3(rayOrigin);
+    final rayDirModel = invModelMatrix
+        .getRotation()
+        .transformed(rayDirection)
+        .normalized();
+
+    // 3. Selection Logic
+    final sel = context.read<SelectionManager>();
+    int? hitIndex;
+    double minDesc = double.infinity;
+
+    if (sel.elementMode == ElementSelectionMode.vertex) {
+      const radius = 0.25;
+      for (int i = 0; i < _mesh!.vertexCount; i++) {
+        final v = _mesh!.getVertex(i);
+        final t = RayUtils.raySphereIntersection(
+          rayOrigin: rayOriginModel,
+          rayDirection: rayDirModel,
+          sphereCenter: v,
+          sphereRadius: radius,
+        );
+        if (t != null && t > 0 && t < minDesc) {
+          minDesc = t;
+          hitIndex = i;
+        }
+      }
+    } else if (sel.elementMode == ElementSelectionMode.edge) {
+      const threshold = 0.2;
+      for (int i = 0; i < _mesh!.edges.length; i++) {
+        final edge = _mesh!.edges[i];
+        final v0 = _mesh!.getVertex(edge.$1);
+        final v1 = _mesh!.getVertex(edge.$2);
+
+        final (dist, t) = RayUtils.distRaySegment(
+          rayOrigin: rayOriginModel,
+          rayDirection: rayDirModel,
+          p0: v0,
+          p1: v1,
+        );
+
+        if (dist < threshold && t < minDesc && t > 0) {
+          minDesc = t;
+          hitIndex = i;
+        }
+      }
+    } else if (sel.elementMode == ElementSelectionMode.face) {
+      final indices = _mesh!.indices;
+      for (int i = 0; i < indices.length; i += 3) {
+        final i0 = indices[i];
+        final i1 = indices[i + 1];
+        final i2 = indices[i + 2];
+        final v0 = _mesh!.getVertex(i0);
+        final v1 = _mesh!.getVertex(i1);
+        final v2 = _mesh!.getVertex(i2);
+
+        final t = RayUtils.rayTriangleIntersection(
+          rayOrigin: rayOriginModel,
+          rayDirection: rayDirModel,
+          v0: v0,
+          v1: v1,
+          v2: v2,
+          culling: false,
+        );
+
+        if (t != null && t < minDesc) {
+          minDesc = t;
+          hitIndex = i ~/ 3; // Face index
+        }
+      }
+    }
+
+    // Apply Selection
+    if (hitIndex != null) {
+      // We don't need setState here because SelectionManager notifies listeners
+      // and we have context.watch in build.
+      if (!isShiftPressed) {
+        sel.clearElements();
+        sel.selectElement(hitIndex);
+      } else {
+        if (sel.selectedElementIndices.contains(hitIndex)) {
+          sel.deselectElement(hitIndex);
+        } else {
+          sel.selectElement(hitIndex);
+        }
+      }
+    } else if (!isShiftPressed) {
+      sel.clearElements();
     }
   }
 
@@ -2291,6 +2559,7 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
     // USE THE EXPLICITLY PASSED TREE (from widget configuration)
     // NOT the provided one (which might be the global app state)
     final tree = widget.tree;
+    final selectionManager = context.watch<SelectionManager>();
 
     return Scaffold(
       backgroundColor: const Color(0xFF1E1E1E),
@@ -2317,54 +2586,33 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
                       children: [
                         _HeaderRegion(
                           children: [
-                            PopupMenuButton<_ViewportMode>(
+                            PopupMenuButton<InteractionMode>(
                               tooltip: 'Interaction Mode',
                               color: const Color(0xFF2B2B2B),
                               offset: const Offset(0, 30),
-                              onSelected: (mode) =>
-                                  setState(() => _viewportMode = mode),
+                              onSelected: (val) =>
+                                  context
+                                          .read<SelectionManager>()
+                                          .interactionMode =
+                                      val,
                               itemBuilder: (context) => [
                                 _buildModeMenuItem(
-                                  _ViewportMode.object,
+                                  InteractionMode.object,
                                   'Object Mode',
                                   Icons.check_box_outline_blank,
                                   const Color(0xFFE8BB00),
                                 ),
                                 _buildModeMenuItem(
-                                  _ViewportMode.edit,
+                                  InteractionMode.edit,
                                   'Edit Mode',
                                   Icons.edit_road,
                                   const Color(0xFF2BC54D),
                                 ),
-                                _buildModeMenuItem(
-                                  _ViewportMode.sculpt,
-                                  'Sculpt Mode',
-                                  Icons.brush,
-                                  const Color(0xFFE87A5B),
-                                ),
-                                _buildModeMenuItem(
-                                  _ViewportMode.vertexPaint,
-                                  'Vertex Paint',
-                                  Icons.palette,
-                                  const Color(0xFF4C8EEA),
-                                ),
-                                _buildModeMenuItem(
-                                  _ViewportMode.weightPaint,
-                                  'Weight Paint',
-                                  Icons.gradient,
-                                  const Color(0xFF888888),
-                                ),
-                                _buildModeMenuItem(
-                                  _ViewportMode.texturePaint,
-                                  'Texture Paint',
-                                  Icons.texture,
-                                  const Color(0xFFD64D8A),
-                                ),
                               ],
                               child: _HeaderButton(
-                                label: _getModeLabel(_viewportMode),
-                                icon: _getModeIcon(_viewportMode),
-                                iconColor: _getModeColor(_viewportMode),
+                                label: _getModeLabel(_interactionMode),
+                                icon: _getModeIcon(_interactionMode),
+                                iconColor: _getModeColor(_interactionMode),
                                 onTap: null,
                               ),
                             ),
@@ -2850,7 +3098,7 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
                           if (_viewportSize != size) {
                             _viewportSize = size;
                             // Only auto-render if we haven't rendered yet (first load)
-                            if (_mesh == null) {
+                            if (_meshes.isEmpty) {
                               WidgetsBinding.instance.addPostFrameCallback((_) {
                                 _runRender(size, tree);
                               });
@@ -2899,6 +3147,11 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
                                         _constraintPlaneNormal,
                                     constraintOrigin:
                                         _transformStartTranslation,
+                                    interactionMode:
+                                        selectionManager.interactionMode,
+                                    elementMode: selectionManager.elementMode,
+                                    selectedElements:
+                                        selectionManager.selectedElementIndices,
                                   ),
                                 ),
                               ),
@@ -2954,7 +3207,36 @@ class _GeometryRenderTabState extends State<GeometryRenderTab> {
                                     );
                                   },
                                 ),
-                              // ...
+                              // Modal Overlay for Transform Operations
+                              if (_currentOperation != _TransformOperation.none)
+                                Positioned(
+                                  top: 100,
+                                  left: 0,
+                                  right: 0,
+                                  child: Center(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                        vertical: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.black.withOpacity(0.7),
+                                        borderRadius: BorderRadius.circular(20),
+                                        border: Border.all(
+                                          color: Colors.white.withOpacity(0.2),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        _getTransformStatusText(),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
 
                               // Text Info Overlay (Top Left)
                               // "The top left corner... various bits of information"
@@ -3885,22 +4167,13 @@ class _GizmoAxisDef {
   );
 }
 
-enum _ViewportMode {
-  object,
-  edit,
-  sculpt,
-  vertexPaint,
-  weightPaint,
-  texturePaint,
-}
-
-PopupMenuItem<_ViewportMode> _buildModeMenuItem(
-  _ViewportMode mode,
+PopupMenuItem<InteractionMode> _buildModeMenuItem(
+  InteractionMode mode,
   String label,
   IconData icon,
   Color color,
 ) {
-  return PopupMenuItem<_ViewportMode>(
+  return PopupMenuItem<InteractionMode>(
     value: mode,
     height: 32,
     child: Row(
@@ -3922,54 +4195,30 @@ PopupMenuItem<_ViewportMode> _buildModeMenuItem(
 
 enum _TransformOperation { none, translate, rotate, scale }
 
-String _getModeLabel(_ViewportMode mode) {
+String _getModeLabel(InteractionMode mode) {
   switch (mode) {
-    case _ViewportMode.object:
+    case InteractionMode.object:
       return 'Object Mode';
-    case _ViewportMode.edit:
+    case InteractionMode.edit:
       return 'Edit Mode';
-    case _ViewportMode.sculpt:
-      return 'Sculpt Mode';
-    case _ViewportMode.vertexPaint:
-      return 'Vertex Paint';
-    case _ViewportMode.weightPaint:
-      return 'Weight Paint';
-    case _ViewportMode.texturePaint:
-      return 'Texture Paint';
   }
 }
 
-IconData _getModeIcon(_ViewportMode mode) {
+IconData _getModeIcon(InteractionMode mode) {
   switch (mode) {
-    case _ViewportMode.object:
+    case InteractionMode.object:
       return Icons.check_box_outline_blank;
-    case _ViewportMode.edit:
+    case InteractionMode.edit:
       return Icons.edit_road;
-    case _ViewportMode.sculpt:
-      return Icons.brush;
-    case _ViewportMode.vertexPaint:
-      return Icons.palette;
-    case _ViewportMode.weightPaint:
-      return Icons.gradient;
-    case _ViewportMode.texturePaint:
-      return Icons.texture;
   }
 }
 
-Color _getModeColor(_ViewportMode mode) {
+Color _getModeColor(InteractionMode mode) {
   switch (mode) {
-    case _ViewportMode.object:
+    case InteractionMode.object:
       return const Color(0xFFE8BB00);
-    case _ViewportMode.edit:
+    case InteractionMode.edit:
       return const Color(0xFF2BC54D);
-    case _ViewportMode.sculpt:
-      return const Color(0xFFE87A5B);
-    case _ViewportMode.vertexPaint:
-      return const Color(0xFF4C8EEA);
-    case _ViewportMode.weightPaint:
-      return const Color(0xFF888888);
-    case _ViewportMode.texturePaint:
-      return const Color(0xFFD64D8A);
   }
 }
 

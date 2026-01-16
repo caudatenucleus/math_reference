@@ -39,6 +39,11 @@ class _NodeSearchPaletteState extends State<NodeSearchPalette> {
       () => PlaneNode(),
       () => GridNode(),
       () => TorusNode(),
+      // Mesh Operations
+      () => ExtrudeMeshNode(),
+      () => ScaleElementsNode(),
+      () => SubdivideMeshNode(),
+      () => TriangulateNode(),
     ],
     'Curve Primitives': [
       () => BezierCurveNode(),

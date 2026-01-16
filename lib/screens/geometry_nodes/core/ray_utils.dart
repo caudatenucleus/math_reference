@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:vector_math/vector_math_64.dart';
 
 /// Utility functions for 3D ray calculations.
@@ -131,5 +132,112 @@ class RayUtils {
     }
 
     return tMax >= 0; // Intersection is in front of ray
+  }
+
+  /// Ray-Sphere Intersection.
+  /// Returns distance to intersection or null if no hit.
+  static double? raySphereIntersection({
+    required Vector3 rayOrigin,
+    required Vector3 rayDirection,
+    required Vector3 sphereCenter,
+    required double sphereRadius,
+  }) {
+    final m = rayOrigin - sphereCenter;
+    final b = m.dot(rayDirection);
+    final c = m.dot(m) - sphereRadius * sphereRadius;
+
+    // Ray starts outside sphere (c > 0) and points away (b > 0)
+    if (c > 0.0 && b > 0.0) return null;
+
+    final discr = b * b - c;
+    if (discr < 0.0) return null; // Ray misses sphere
+
+    // Ray intersects sphere; compute smallest t value
+    final t = -b - sqrt(discr);
+    if (t < 0.0) return 0.0; // Ray started inside sphere
+    return t;
+  }
+
+  /// Shortest distance between Ray and Line Segment.
+  /// Returns (distance, t) where t is distance along ray.
+  static (double, double) distRaySegment({
+    required Vector3 rayOrigin,
+    required Vector3 rayDirection,
+    required Vector3 p0,
+    required Vector3 p1,
+  }) {
+    final u = rayDirection;
+    final v = p1 - p0;
+    final w = rayOrigin - p0;
+
+    final a = u.dot(u); // always 1 if normalized
+    final b = u.dot(v);
+    final c = v.dot(v);
+    final d = u.dot(w);
+    final e = v.dot(w);
+    final D = a * c - b * b;
+
+    double sc, tc;
+
+    // Compute the line parameters of the two closest points
+    if (D < 1e-6) {
+      // near parallel
+      sc = 0.0;
+      tc = (b > c ? d / b : e / c);
+    } else {
+      sc = (b * e - c * d) / D;
+      tc = (a * e - b * d) / D;
+    }
+
+    // Clamp tc to segment [0,1]
+    tc = tc.clamp(0.0, 1.0);
+
+    // Recompute sc for clamped tc
+    sc = (b * tc - d); // / a, but a=1
+
+    // sc is the parameter along the ray.
+    // If we want "closest point on segment to ray", we use tc.
+
+    final dP = w + (u * sc) - (v * tc);
+    return (dP.length, sc);
+  }
+
+  /// Ray-Triangle Intersection (Möller-Trumbore algorithm).
+  /// Returns distance t if hit, null otherwise.
+  static double? rayTriangleIntersection({
+    required Vector3 rayOrigin,
+    required Vector3 rayDirection,
+    required Vector3 v0,
+    required Vector3 v1,
+    required Vector3 v2,
+    bool culling = true,
+  }) {
+    const eps = 1e-6;
+    final edge1 = v1 - v0;
+    final edge2 = v2 - v0;
+    final pvec = rayDirection.cross(edge1);
+    final det = edge2.dot(pvec);
+
+    if (culling) {
+      if (det < eps) return null;
+    } else {
+      if (det.abs() < eps) return null;
+    }
+
+    final invDet = 1.0 / det;
+    final tvec = rayOrigin - v0;
+    final u = tvec.dot(pvec) * invDet;
+
+    if (u < 0.0 || u > 1.0) return null;
+
+    final qvec = tvec.cross(edge2);
+    final v = rayDirection.dot(qvec) * invDet;
+
+    if (v < 0.0 || u + v > 1.0) return null;
+
+    final t = edge2.dot(qvec) * invDet;
+
+    if (t < eps) return null; // t must be > 0
+    return t;
   }
 }

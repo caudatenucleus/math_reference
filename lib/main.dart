@@ -65,9 +65,9 @@ class MathVisualizerApp extends StatelessWidget {
           ChangeNotifierProvider<local_geo.NodeTree>(
             create: (_) => local_geo.NodeTree(),
           ),
-          ChangeNotifierProvider<package_geo.NodeTree>(
-            create: (_) => package_geo.NodeTree(),
-          ),
+          // ChangeNotifierProvider<package_geo.NodeTree>(
+          //   create: (_) => package_geo.NodeTree(),
+          // ),
           ChangeNotifierProvider(
             create: (_) {
               final wb = WorkbenchController();

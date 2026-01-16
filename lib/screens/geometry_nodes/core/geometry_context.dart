@@ -234,6 +234,7 @@ class GeoMesh {
   }) {
     final vertList = <double>[];
     final colorList = <int>[];
+    final uvList = <double>[];
     final faces = <GeoFace>[];
 
     final dx = sizeX / (verticesX - 1);
@@ -243,11 +244,17 @@ class GeoMesh {
 
     // Vertices
     for (int y = 0; y < verticesY; y++) {
+      final v = y / (verticesY - 1); // 0 to 1
       for (int x = 0; x < verticesX; x++) {
+        final u = x / (verticesX - 1); // 0 to 1
+
         vertList.add(startX + x * dx);
         vertList.add(startY + y * dy);
         vertList.add(0.0);
+
         colorList.add(0xFFFFFFFF);
+        uvList.add(u);
+        uvList.add(v);
       }
     }
 
@@ -266,6 +273,7 @@ class GeoMesh {
       vertices: Float32List.fromList(vertList),
       colors: Int32List.fromList(colorList),
       faces: faces,
+      attributes: {'uv': Float32List.fromList(uvList)},
     );
   }
 
@@ -278,74 +286,52 @@ class GeoMesh {
   }) {
     final vertList = <double>[];
     final colorList = <int>[];
+    final uvList = <double>[];
     final faces = <GeoFace>[];
 
-    // Vertices: rings + 1 rows (including poles), segments columns
-    // Top pole (single vertex)
-    vertList.addAll([0.0, radius, 0.0]);
-    colorList.add(0xFFFF5500);
+    // Grid generation: (rings + 1) rows, (segments + 1) columns
+    // This allows duplicated vertices at the seam (seg=0 and seg=segments) for correct UVs.
+    for (int ring = 0; ring <= rings; ring++) {
+      final v = 1.0 - (ring / rings); // v=1 at top, v=0 at bottom usually
+      final phi = (ring / rings) * pi; // 0 (Top) to PI (Bottom)
 
-    // Middle rings
-    for (int ring = 1; ring < rings; ring++) {
-      final phi = pi * ring / rings; // 0 to PI (top to bottom)
-      final y = radius * cos(phi);
-      final ringRadius = radius * sin(phi);
+      for (int seg = 0; seg <= segments; seg++) {
+        final u = seg / segments;
+        final theta = u * 2 * pi;
 
-      for (int seg = 0; seg < segments; seg++) {
-        final theta = 2 * pi * seg / segments; // 0 to 2PI around
-        final x = ringRadius * cos(theta);
-        final z = ringRadius * sin(theta);
+        // Spherical coordinates (Y up)
+        final x = -radius * sin(phi) * cos(theta);
+        final y = radius * cos(phi);
+        final z = radius * sin(phi) * sin(theta);
 
-        vertList.addAll([x, y, z]);
-        colorList.add(0xFFFF5500);
+        vertList.add(x);
+        vertList.add(y);
+        vertList.add(z);
+
+        colorList.add(0xFFFFFFFF);
+        uvList.add(u);
+        uvList.add(v);
       }
     }
-
-    // Bottom pole (single vertex)
-    vertList.addAll([0.0, -radius, 0.0]);
-    colorList.add(0xFFFF5500);
-
-    final totalVerts = 2 + (rings - 1) * segments;
-    final bottomPoleIdx = totalVerts - 1;
 
     // Faces
-    // Top cap (triangles from pole to first ring)
-    for (int seg = 0; seg < segments; seg++) {
-      final next = (seg + 1) % segments;
-      faces.add(GeoFace([0, 1 + next, 1 + seg]));
-    }
-
-    // Middle quads
-    for (int ring = 0; ring < rings - 2; ring++) {
-      final ringStart = 1 + ring * segments;
-      final nextRingStart = ringStart + segments;
-
+    for (int ring = 0; ring < rings; ring++) {
       for (int seg = 0; seg < segments; seg++) {
-        final next = (seg + 1) % segments;
-        faces.add(
-          GeoFace([
-            ringStart + seg,
-            ringStart + next,
-            nextRingStart + next,
-            nextRingStart + seg,
-          ]),
-        );
-      }
-    }
+        final tl = ring * (segments + 1) + seg;
+        final tr = ring * (segments + 1) + (seg + 1);
+        final bl = (ring + 1) * (segments + 1) + seg;
+        final br = (ring + 1) * (segments + 1) + (seg + 1);
 
-    // Bottom cap (triangles from last ring to bottom pole)
-    final lastRingStart = 1 + (rings - 2) * segments;
-    for (int seg = 0; seg < segments; seg++) {
-      final next = (seg + 1) % segments;
-      faces.add(
-        GeoFace([lastRingStart + seg, lastRingStart + next, bottomPoleIdx]),
-      );
+        // Quad faces (CCW)
+        faces.add(GeoFace([tl, bl, br, tr]));
+      }
     }
 
     return GeoMesh(
       vertices: Float32List.fromList(vertList),
       colors: Int32List.fromList(colorList),
       faces: faces,
+      attributes: {'uv': Float32List.fromList(uvList)},
     );
   }
 
@@ -357,65 +343,108 @@ class GeoMesh {
   }) {
     final vertList = <double>[];
     final colorList = <int>[];
+    final uvList = <double>[];
     final faces = <GeoFace>[];
     final halfDepth = depth / 2.0;
 
-    // Top center vertex (index 0)
-    vertList.addAll([0.0, halfDepth, 0.0]);
-    colorList.add(0xFFFF5500);
-
-    // Top ring vertices (indices 1 to vertices)
-    for (int i = 0; i < vertices; i++) {
-      final theta = 2 * pi * i / vertices;
+    // --- Side Mesh (Unwrapped) ---
+    // (vertices + 1) columns for seam, 2 rows (top, bottom)
+    final int sideStart = 0;
+    for (int i = 0; i <= vertices; i++) {
+      final u = i / vertices;
+      final theta = u * 2 * pi;
       final x = radius * cos(theta);
       final z = radius * sin(theta);
+
+      // Top vertex (v=1)
       vertList.addAll([x, halfDepth, z]);
-      colorList.add(0xFFFF5500);
+      uvList.addAll([u, 1.0]);
+      colorList.add(0xFFFFFFFF);
+
+      // Bottom vertex (v=0)
+      vertList.addAll([x, -halfDepth, z]);
+      uvList.addAll([u, 0.0]);
+      colorList.add(0xFFFFFFFF);
     }
 
-    // Bottom center vertex (index vertices + 1)
-    final bottomCenterIdx = vertices + 1;
-    vertList.addAll([0.0, -halfDepth, 0.0]);
-    colorList.add(0xFFFF5500);
+    // Side Faces
+    for (int i = 0; i < vertices; i++) {
+      final topCurr = sideStart + i * 2;
+      final botCurr = sideStart + i * 2 + 1;
+      final topNext = sideStart + (i + 1) * 2;
+      final botNext = sideStart + (i + 1) * 2 + 1;
+      faces.add(GeoFace([topCurr, botCurr, botNext, topNext]));
+    }
 
-    // Bottom ring vertices (indices vertices + 2 to 2*vertices + 1)
+    // --- Top Cap ---
+    final int topCapStart = vertList.length ~/ 3;
+    // Center
+    vertList.addAll([0.0, halfDepth, 0.0]);
+    uvList.addAll([0.5, 0.5]);
+    colorList.add(0xFFFFFFFF);
+
+    // Ring
     for (int i = 0; i < vertices; i++) {
       final theta = 2 * pi * i / vertices;
       final x = radius * cos(theta);
       final z = radius * sin(theta);
-      vertList.addAll([x, -halfDepth, z]);
-      colorList.add(0xFFFF5500);
+      final u = 0.5 + 0.5 * (x / radius);
+      final v = 0.5 + 0.5 * (z / radius); // Planar mapping
+
+      vertList.addAll([x, halfDepth, z]);
+      uvList.addAll([u, v]);
+      colorList.add(0xFFFFFFFF);
     }
 
-    // Top cap faces (triangles from center to ring)
+    // Top Faces
     for (int i = 0; i < vertices; i++) {
-      final next = (i + 1) % vertices;
-      faces.add(GeoFace([0, 1 + next, 1 + i]));
-    }
-
-    // Bottom cap faces (triangles from center to ring, reversed winding)
-    final bottomRingStart = bottomCenterIdx + 1;
-    for (int i = 0; i < vertices; i++) {
-      final next = (i + 1) % vertices;
+      final center = topCapStart;
+      final current = topCapStart + 1 + i;
+      final next = topCapStart + 1 + ((i + 1) % vertices);
       faces.add(
-        GeoFace([bottomCenterIdx, bottomRingStart + i, bottomRingStart + next]),
-      );
+        GeoFace([center, next, current]),
+      ); // CCW check? Usually Top is visible from top.
+      // Normal Up: (Center -> Next -> Current) or (Center -> Current -> Next)?
+      // Center=0, Next=(angle+), Current=(angle).
+      // If CCW, (x,z) -> Angle increases.
+      // Center -> Right -> Up.
     }
 
-    // Side faces (quads connecting top and bottom rings)
+    // --- Bottom Cap ---
+    final int botCapStart = vertList.length ~/ 3;
+    // Center
+    vertList.addAll([0.0, -halfDepth, 0.0]);
+    uvList.addAll([0.5, 0.5]);
+    colorList.add(0xFFFFFFFF);
+
+    // Ring
     for (int i = 0; i < vertices; i++) {
-      final next = (i + 1) % vertices;
-      final topCurr = 1 + i;
-      final topNext = 1 + next;
-      final botCurr = bottomRingStart + i;
-      final botNext = bottomRingStart + next;
-      faces.add(GeoFace([topCurr, topNext, botNext, botCurr]));
+      final theta = 2 * pi * i / vertices;
+      final x = radius * cos(theta);
+      final z = radius * sin(theta);
+      // Bottom is usually mirrored or direct projection. Let's do direct.
+      // But facing down.
+      final u = 0.5 + 0.5 * (x / radius);
+      final v = 0.5 + 0.5 * (z / radius);
+
+      vertList.addAll([x, -halfDepth, z]);
+      uvList.addAll([u, v]);
+      colorList.add(0xFFFFFFFF);
+    }
+
+    // Bottom Faces (Visible from bottom, so winding reversed relative to top)
+    for (int i = 0; i < vertices; i++) {
+      final center = botCapStart;
+      final current = botCapStart + 1 + i;
+      final next = botCapStart + 1 + ((i + 1) % vertices);
+      faces.add(GeoFace([center, current, next]));
     }
 
     return GeoMesh(
       vertices: Float32List.fromList(vertList),
       colors: Int32List.fromList(colorList),
       faces: faces,
+      attributes: {'uv': Float32List.fromList(uvList)},
     );
   }
 
@@ -428,83 +457,120 @@ class GeoMesh {
   }) {
     final vertList = <double>[];
     final colorList = <int>[];
+    final uvList = <double>[];
     final faces = <GeoFace>[];
     final halfDepth = depth / 2.0;
 
-    // Top: point if radiusTop == 0, else ring
-    if (radiusTop == 0) {
-      // Single apex vertex
+    // --- Side Mesh (Unwrapped) ---
+    // (vertices + 1) columns for seam
+    // 2 rows: Top Ring (or Apex) and Bottom Ring.
+    // Even if Top is Apex (radius 0), we generate (vertices+1) vertices for it
+    // so we can have unique UVs (u, 1.0) for each segment meeting at the tip.
+    final int sideStart = 0;
+    for (int i = 0; i <= vertices; i++) {
+      final u = i / vertices;
+      final theta = u * 2 * pi;
+
+      // Top Vertex
+      final xTop = radiusTop * cos(theta);
+      final zTop = radiusTop * sin(theta);
+      vertList.addAll([xTop, halfDepth, zTop]);
+      uvList.addAll([u, 1.0]);
+      colorList.add(0xFFFFFFFF);
+
+      // Bottom Vertex
+      final xBot = radiusBottom * cos(theta);
+      final zBot = radiusBottom * sin(theta);
+      vertList.addAll([xBot, -halfDepth, zBot]);
+      uvList.addAll([u, 0.0]);
+      colorList.add(0xFFFFFFFF);
+    }
+
+    // Side Faces
+    for (int i = 0; i < vertices; i++) {
+      final topCurr = sideStart + i * 2;
+      final botCurr = sideStart + i * 2 + 1;
+      final topNext = sideStart + (i + 1) * 2;
+      final botNext = sideStart + (i + 1) * 2 + 1;
+
+      if (radiusTop == 0) {
+        // Triangle: Top(Apex) -> BotNext -> BotCurr
+        // But structurally we have quads where TopCurr == TopNext == Apex Position.
+        // Using Quad is fine, or explicit Tri. Let's use Quad for topology consistency?
+        // Or Tri for cleanliness. Let's use Quad to match loop logic.
+        // Wait, if points are same, Quad is degenerate triangle.
+        // Let's stick to Quad logic for simplicity of code, unless it causes issues.
+        faces.add(GeoFace([topCurr, botCurr, botNext, topNext]));
+      } else {
+        faces.add(GeoFace([topCurr, botCurr, botNext, topNext]));
+      }
+    }
+
+    // --- Top Cap (if radiusTop > 0) ---
+    if (radiusTop > 0) {
+      final int topCapStart = vertList.length ~/ 3;
+      // Center
       vertList.addAll([0.0, halfDepth, 0.0]);
-      colorList.add(0xFFFF5500);
-    } else {
-      // Top center + ring
-      vertList.addAll([0.0, halfDepth, 0.0]);
-      colorList.add(0xFFFF5500);
+      uvList.addAll([0.5, 0.5]);
+      colorList.add(0xFFFFFFFF);
+
+      // Ring
       for (int i = 0; i < vertices; i++) {
         final theta = 2 * pi * i / vertices;
-        vertList.addAll([
-          radiusTop * cos(theta),
-          halfDepth,
-          radiusTop * sin(theta),
-        ]);
-        colorList.add(0xFFFF5500);
+        final x = radiusTop * cos(theta);
+        final z = radiusTop * sin(theta);
+        final u = 0.5 + 0.5 * (x / radiusTop);
+        final v = 0.5 + 0.5 * (z / radiusTop);
+
+        vertList.addAll([x, halfDepth, z]);
+        uvList.addAll([u, v]);
+        colorList.add(0xFFFFFFFF);
+      }
+
+      // Top Faces
+      for (int i = 0; i < vertices; i++) {
+        final center = topCapStart;
+        final current = topCapStart + 1 + i;
+        final next = topCapStart + 1 + ((i + 1) % vertices);
+        faces.add(GeoFace([center, next, current]));
       }
     }
 
-    // Bottom center + ring
-    final bottomCenterIdx = vertList.length ~/ 3;
+    // --- Bottom Cap ---
+    final int botCapStart = vertList.length ~/ 3;
+    // Center
     vertList.addAll([0.0, -halfDepth, 0.0]);
-    colorList.add(0xFFFF5500);
-    final bottomRingStart = vertList.length ~/ 3;
+    uvList.addAll([0.5, 0.5]);
+    colorList.add(0xFFFFFFFF);
+
+    // Ring
     for (int i = 0; i < vertices; i++) {
       final theta = 2 * pi * i / vertices;
-      vertList.addAll([
-        radiusBottom * cos(theta),
-        -halfDepth,
-        radiusBottom * sin(theta),
-      ]);
-      colorList.add(0xFFFF5500);
+      final x = radiusBottom * cos(theta);
+      final z = radiusBottom * sin(theta);
+      // Direct projection facing down? Or mirrored?
+      // Usually bottom cap is viewed from bottom.
+      final u = 0.5 + 0.5 * (x / radiusBottom);
+      final v = 0.5 + 0.5 * (z / radiusBottom);
+
+      vertList.addAll([x, -halfDepth, z]);
+      uvList.addAll([u, v]);
+      colorList.add(0xFFFFFFFF);
     }
 
-    // Side faces
-    if (radiusTop == 0) {
-      // Apex to bottom ring (triangles)
-      for (int i = 0; i < vertices; i++) {
-        final next = (i + 1) % vertices;
-        faces.add(GeoFace([0, bottomRingStart + next, bottomRingStart + i]));
-      }
-    } else {
-      // Top ring to bottom ring (quads)
-      for (int i = 0; i < vertices; i++) {
-        final next = (i + 1) % vertices;
-        faces.add(
-          GeoFace([
-            1 + i,
-            1 + next,
-            bottomRingStart + next,
-            bottomRingStart + i,
-          ]),
-        );
-      }
-      // Top cap
-      for (int i = 0; i < vertices; i++) {
-        final next = (i + 1) % vertices;
-        faces.add(GeoFace([0, 1 + next, 1 + i]));
-      }
-    }
-
-    // Bottom cap
+    // Bottom Faces
     for (int i = 0; i < vertices; i++) {
-      final next = (i + 1) % vertices;
-      faces.add(
-        GeoFace([bottomCenterIdx, bottomRingStart + i, bottomRingStart + next]),
-      );
+      final center = botCapStart;
+      final current = botCapStart + 1 + i;
+      final next = botCapStart + 1 + ((i + 1) % vertices);
+      faces.add(GeoFace([center, current, next]));
     }
 
     return GeoMesh(
       vertices: Float32List.fromList(vertList),
       colors: Int32List.fromList(colorList),
       faces: faces,
+      attributes: {'uv': Float32List.fromList(uvList)},
     );
   }
 
@@ -517,31 +583,45 @@ class GeoMesh {
   }) {
     final vertList = <double>[];
     final colorList = <int>[];
+    final uvList = <double>[]; // Add UVs
     final faces = <GeoFace>[];
 
     // Generate vertices using parametric equations
-    for (int i = 0; i < majorSegments; i++) {
-      final u = 2 * pi * i / majorSegments;
-      for (int j = 0; j < minorSegments; j++) {
-        final v = 2 * pi * j / minorSegments;
-        final x = (majorRadius + minorRadius * cos(v)) * cos(u);
-        final y = minorRadius * sin(v);
-        final z = (majorRadius + minorRadius * cos(v)) * sin(u);
+    // Loop (majorSegments + 1) times to handle UV seam
+    for (int i = 0; i <= majorSegments; i++) {
+      final u = i / majorSegments;
+      final theta = u * 2 * pi;
+
+      for (int j = 0; j <= minorSegments; j++) {
+        final v = j / minorSegments;
+        final phi = v * 2 * pi;
+
+        final x = (majorRadius + minorRadius * cos(phi)) * cos(theta);
+        final y = minorRadius * sin(phi);
+        final z = (majorRadius + minorRadius * cos(phi)) * sin(theta);
+
         vertList.addAll([x, y, z]);
+        uvList.addAll([u, v]);
         colorList.add(0xFFFF5500);
       }
     }
 
     // Generate quad faces
+    final minorCount = minorSegments + 1;
     for (int i = 0; i < majorSegments; i++) {
-      final nextI = (i + 1) % majorSegments;
       for (int j = 0; j < minorSegments; j++) {
-        final nextJ = (j + 1) % minorSegments;
-        final v0 = i * minorSegments + j;
-        final v1 = i * minorSegments + nextJ;
-        final v2 = nextI * minorSegments + nextJ;
-        final v3 = nextI * minorSegments + j;
-        faces.add(GeoFace([v0, v1, v2, v3]));
+        final current = i * minorCount + j;
+        final nextVertical = i * minorCount + (j + 1);
+        final nextHorizontal = (i + 1) * minorCount + j;
+        final diagonal = (i + 1) * minorCount + (j + 1);
+
+        // Quad: current -> nextVertical -> diagonal -> nextHorizontal
+        // Winding order check:
+        // current (i,j) -> nextVertical (i, j+1) -> diagonal (i+1, j+1) -> nextHorizontal (i+1, j)
+        // CCW?
+        // i -> theta (around Y), j -> phi (tube section).
+        // Standard grid logic usually works.
+        faces.add(GeoFace([current, nextHorizontal, diagonal, nextVertical]));
       }
     }
 
@@ -549,6 +629,7 @@ class GeoMesh {
       vertices: Float32List.fromList(vertList),
       colors: Int32List.fromList(colorList),
       faces: faces,
+      attributes: {'uv': Float32List.fromList(uvList)},
     );
   }
 }
@@ -861,6 +942,7 @@ class NodeTree extends ChangeNotifier {
   }
 
   void refresh() {
+    print("NodeTree refresh called!");
     notifyListeners();
   }
 }

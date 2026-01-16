@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'dart:typed_data';
 import 'package:vector_math/vector_math_64.dart' hide Colors;
 import '../core/geometry_context.dart';
+import '../../../core/selection/selection_manager.dart';
 
 enum RenderMode { solid, wireframe, cyber, rendered }
 
@@ -41,6 +42,11 @@ class GeometryPainter extends CustomPainter {
   final List<ObjectOverlay> objectOverlays;
   final Matrix4 modelMatrix; // Transform for the main mesh
 
+  // Selection State
+  final InteractionMode interactionMode;
+  final ElementSelectionMode elementMode;
+  final Set<int> selectedElements;
+
   GeometryPainter({
     required this.mesh,
     this.points,
@@ -60,6 +66,9 @@ class GeometryPainter extends CustomPainter {
     this.constraintOrigin,
     this.objectOverlays = const [],
     Matrix4? modelMatrix,
+    this.interactionMode = InteractionMode.object,
+    this.elementMode = ElementSelectionMode.vertex,
+    this.selectedElements = const {},
   }) : modelMatrix = modelMatrix ?? Matrix4.identity();
 
   @override
@@ -527,40 +536,128 @@ class GeometryPainter extends CustomPainter {
 
     // 4. Draw Selection Outline & Origin (if selected)
     // "The gray cube... orange outline... orange dot"
+    // 4. Draw Selection Outline & Origin
     if (mesh != null && isSelected) {
-      // Draw orange edge wireframe overlay (using polygon edges, not triangle diagonals)
-      final edgePaint = Paint()
+      final orange = const Color(0xFFFF8800);
+      final orangePaint = Paint()
+        ..color = orange
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5
-        ..color = const Color(0xFFFF8800); // Blender orange
+        ..strokeWidth = 2.0;
+      final vertexSelectedPaint = Paint()
+        ..color = orange
+        ..style = PaintingStyle.fill;
+      final vertexUnselectedPaint = Paint()
+        ..color = Colors.black
+        ..style = PaintingStyle.fill;
 
-      // Draw all unique polygon edges
-      for (final edge in mesh!.edges) {
-        final v0 = mesh!.getVertex(edge.$1);
-        final v1 = mesh!.getVertex(edge.$2);
-        final p0 = toScreen(v0.x, v0.y, v0.z);
-        final p1 = toScreen(v1.x, v1.y, v1.z);
-        if (p0 != null && p1 != null) {
-          canvas.drawLine(p0, p1, edgePaint);
+      if (interactionMode == InteractionMode.object) {
+        // --- OBJECT MODE: Outline + Origin ---
+        // Draw orange edge wireframe overlay
+        for (final edge in mesh!.edges) {
+          final v0 = mesh!.getVertex(edge.$1);
+          final v1 = mesh!.getVertex(edge.$2);
+          final p0 = toScreen(v0.x, v0.y, v0.z);
+          final p1 = toScreen(v1.x, v1.y, v1.z);
+          if (p0 != null && p1 != null) {
+            canvas.drawLine(p0, p1, orangePaint);
+          }
+        }
+        // Draw origin marker
+        _drawOriginDot(canvas, toScreen(0, 0, 0));
+      } else {
+        // --- EDIT MODE: Element Selection ---
+
+        // 1. Draw Edges (Wireframe base)
+        final wirePaint = Paint()
+          ..color = Colors.black.withOpacity(0.5)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.0;
+
+        for (int i = 0; i < mesh!.edges.length; i++) {
+          final edge = mesh!.edges[i];
+          final isEdgeSelected =
+              elementMode == ElementSelectionMode.edge &&
+              selectedElements.contains(i);
+
+          final v0 = mesh!.getVertex(edge.$1);
+          final v1 = mesh!.getVertex(edge.$2);
+          final p0 = toScreen(v0.x, v0.y, v0.z);
+          final p1 = toScreen(v1.x, v1.y, v1.z);
+
+          if (p0 != null && p1 != null) {
+            canvas.drawLine(p0, p1, isEdgeSelected ? orangePaint : wirePaint);
+          }
+        }
+
+        // 2. Draw Vertices (if in Vertex Mode)
+        if (elementMode == ElementSelectionMode.vertex) {
+          for (int i = 0; i < mesh!.vertexCount; i++) {
+            final v = mesh!.getVertex(i);
+            final p = toScreen(v.x, v.y, v.z);
+            if (p != null) {
+              final isVertSelected = selectedElements.contains(i);
+              canvas.drawCircle(
+                p,
+                isVertSelected ? 4.0 : 3.0,
+                isVertSelected ? vertexSelectedPaint : vertexUnselectedPaint,
+              );
+            }
+          }
+        }
+
+        // 3. Draw Faces (if in Face Mode)
+        // Highlight selected faces
+        if (elementMode == ElementSelectionMode.face) {
+          final faceFillPaint = Paint()
+            ..color = orange.withOpacity(0.4)
+            ..style = PaintingStyle.fill;
+
+          // Iterate triangles
+          final indices = mesh!.indices;
+          for (int i = 0; i < indices.length; i += 3) {
+            final triIdx = i ~/ 3;
+            if (selectedElements.contains(triIdx)) {
+              final i0 = indices[i];
+              final i1 = indices[i + 1];
+              final i2 = indices[i + 2];
+
+              final v0 = mesh!.getVertex(i0);
+              final v1 = mesh!.getVertex(i1);
+              final v2 = mesh!.getVertex(i2);
+
+              final p0 = toScreen(v0.x, v0.y, v0.z);
+              final p1 = toScreen(v1.x, v1.y, v1.z);
+              final p2 = toScreen(v2.x, v2.y, v2.z);
+
+              if (p0 != null && p1 != null && p2 != null) {
+                final path = Path()
+                  ..moveTo(p0.dx, p0.dy)
+                  ..lineTo(p1.dx, p1.dy)
+                  ..lineTo(p2.dx, p2.dy)
+                  ..close();
+                canvas.drawPath(path, faceFillPaint);
+              }
+            }
+
+            // Draw Face Center dot (optional, typical in Blender)
+            // Calculate center...
+            final v0 = mesh!.getVertex(indices[i]);
+            final v1 = mesh!.getVertex(indices[i + 1]);
+            final v2 = mesh!.getVertex(indices[i + 2]);
+            final center = (v0 + v1 + v2) / 3.0;
+            final pc = toScreen(center.x, center.y, center.z);
+            if (pc != null) {
+              // If selected, maybe color it?
+              // For now just small black dot
+              canvas.drawCircle(
+                pc,
+                2.0,
+                Paint()..color = Colors.black.withOpacity(0.5),
+              );
+            }
+          }
         }
       }
-
-      // Draw vertex dots
-      final vertexPaint = Paint()
-        ..style = PaintingStyle.fill
-        ..color = const Color(0xFFFF8800);
-
-      // Draw all vertices
-      for (int i = 0; i < mesh!.vertexCount; i++) {
-        final v = mesh!.getVertex(i);
-        final screenPos = toScreen(v.x, v.y, v.z);
-        if (screenPos != null) {
-          canvas.drawCircle(screenPos, 3, vertexPaint);
-        }
-      }
-
-      // Draw origin marker
-      _drawOriginDot(canvas, toScreen(0, 0, 0));
     }
 
     // 4.5 Draw 3D Cursor (if set)
@@ -899,6 +996,9 @@ class GeometryPainter extends CustomPainter {
         oldDelegate.showGridXZ != showGridXZ ||
         oldDelegate.showGridYZ != showGridYZ ||
         oldDelegate.showAxes != showAxes ||
-        oldDelegate.constraintAxis != constraintAxis;
+        oldDelegate.constraintAxis != constraintAxis ||
+        oldDelegate.interactionMode != interactionMode ||
+        oldDelegate.elementMode != elementMode ||
+        oldDelegate.selectedElements != selectedElements;
   }
 }

@@ -16,7 +16,9 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 > - Section 0: Graph Editor ✅
 > - Section 1: Mesh Primitives ✅ (6 nodes)
 > - Section 2: Math Operations ✅ (36 operations)
-> - Section 3: Instances ✅ (5 nodes)
+> - Section 2: Math Operations ✅ (36 operations)
+> - Section 3: Curve Nodes ✅ (4 nodes)
+> - Section 4: Linin Scripting ✅ (Parser/Runtime/Bindings)
 
 ---
 
@@ -106,49 +108,80 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
     - [x] Logic: Matrix multiplication
     - [x] Linin: `geometry.transform()`
     - [x] Viewport: Update Matrix / Gizmo
-- [ ] **Functional Tests**
-    - [ ] translation_only
-    - [ ] rotation_order
-    - [ ] scale_uniform
-- [x] **Sync Tests**
-    - [x] Viewport(Gizmo)->Node(Translation)
-    - [x] Node->Viewport
-    - [x] Linin->Node
+- [x] **Functional Tests**
+    - [x] Selection System
+    - [x] Selection Outline (Orange Border)
+    - [x] Face/Edge/Vertex Selection Modes
+    - [x] Ray-casting Intersections
+- [/] Gizmos & Interaction
+    - [/] Transform Gizmo Improvements
+    - [x] Modal Overlay (G/R/S state visualization)
 
 ### Set Position
-- [ ] **Implementation**
-    - [ ] Logic: Per-vertex offset
-    - [ ] Linin: `geometry.set_position()`
-    - [ ] Viewport: Deformed Mesh
-- [ ] **Functional Tests**
-    - [ ] selection_mask
-    - [ ] offset_field
-- [ ] **Sync Tests**
-    - [ ] Node->Viewport
+### Set Position
+- [x] **Implementation**
+    - [x] Logic: Per-vertex offset
+    - [x] Linin: `geometry.set_position()`
+    - [x] Viewport: Deformed Mesh
+- [x] **Functional Tests**
+    - [x] selection_mask
+    - [x] offset_field
+- [x] **Sync Tests**
+    - [x] Node->Viewport
 
 ---
 
-## 3. Utilities > Math
+## 3. Curve > Nodes ✅ COMPLETE
+
+### Curve Primitives
+- [x] **Implementation**
+    - [x] Logic: `CurveLineNode`, `CurveCircleNode`
+    - [x] Linin: `curve.line()`, `curve.circle()`
+- [x] **Functional Tests**
+    - [x] Control Points Generation
+    - [x] Cyclic Property
+
+### Curve Operations
+- [x] **Implementation**
+    - [x] Logic: `CurveToMeshNode` (Sweep), `ResampleCurveNode`
+    - [x] Linin: `curve.to_mesh()`
+- [x] **Functional Tests**
+    - [x] Sweep Geometry (Tube generation)
+    - [x] Resampling Count
+
+---
+
+## 4. Linin Scripting ✅ COMPLETE
+
+### Core Engine
+- [x] **Parser**: Lexer & AST Generation (Assignments, Func Calls, Named Args)
+- [x] **Runtime**: Execution Engine, Variable Scope, Function Registry
+- [x] **Bindings**: `linin_bindings.dart` connecting Script -> NodeTree
+- [x] **Verification**: Unit & Integration Tests passed
+
+---
+
+## 5. Utilities > Math
 
 ### Vector Math
 - [x] **Implementation**
     - [x] Logic: Add, Sub, Mul, Cross, Dot, Normalize
-    - [ ] Linin: `math.vector_add`, operator `+`
+    - [x] Linin: `math.vector_add`, operator `+`
     - [x] Viewport: N/A (Data only)
-- [ ] **Functional Tests**
-    - [ ] op_add
-    - [ ] op_cross_product
-    - [ ] op_normalize
+- [x] **Functional Tests**
+    - [x] op_add
+    - [x] op_cross_product
+    - [x] op_normalize
 - [ ] **Sync Tests**
     - [ ] Linin->Node
 
 ### Math (Float)
 - [x] **Implementation**
     - [x] Logic: Add, Sub, Sin, Cos, Power, Min, Max
-    - [ ] Linin: `math.add`, operator `+`
-- [ ] **Functional Tests**
-    - [ ] op_power
-    - [ ] op_sine
+    - [x] Linin: `math.add`, operator `+`
+- [x] **Functional Tests**
+    - [x] op_power
+    - [x] op_sine
 - [ ] **Sync Tests**
     - [ ] Linin->Node
 
@@ -157,14 +190,14 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 ## 4. Input > Constant
 
 ### Value / Vector / Color / Boolean / Integer
-- [ ] **Implementation**
-    - [ ] Logic: Parameter storage
-    - [ ] Linin: Literals (`1.0`, `vec3(0,1,0)`)
-    - [ ] Viewport: N/A
-- [ ] **Functional Tests**
-    - [ ] type_safety
-- [ ] **Sync Tests**
-    - [ ] Linin(Literal)->Node(Input)
+- [x] **Implementation**
+    - [x] Logic: Parameter storage
+    - [x] Linin: Literals (`1.0`, `vec3(0,1,0)`)
+    - [x] Viewport: N/A
+- [x] **Functional Tests**
+    - [x] type_safety
+- [x] **Sync Tests**
+    - [x] Linin(Literal)->Node(Input)
 
 ---
 
@@ -178,3 +211,89 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 - [ ] **Transform Tools**
     - [ ] Axis Constraints (X/Y/Z) details
     - [ ] Modal State Overlay
+
+---
+- [x] **Update Logic**
+    - [x] `NodeSocket` triggers `tree.refresh()`
+    - [x] `GeometryRenderTab` listens to `tree` and re-runs `GpuRenderer`
+    - [x] `GpuRenderer` correctly evaluates unconnected inputs
+
+## 7. Future Nodes (Backlog)
+
+### Attribute
+- [ ] Capture Attribute
+- [ ] Store Named Attribute
+- [ ] Transfer Attribute
+- [ ] Attribute Statistic
+- [ ] Domain Size
+
+### Color
+- [ ] Mix Color
+- [ ] RGB Curves
+- [ ] Color Ramp
+- [ ] Combine/Separate Color
+
+### Curve
+- [ ] Set Handle Type
+- [ ] Set Spline Type
+- [ ] Trim Curve
+
+### Geometry
+- [ ] Join Geometry (Implemented)
+- [ ] Merge by Distance
+- [ ] Separate Geometry
+- [ ] Bounding Box
+- [ ] Convex Hull
+- [ ] Delete Geometry
+- [ ] Duplicate Elements
+
+### Input
+- [ ] Index
+- [ ] ID
+- [ ] Normal
+- [ ] Position (Field)
+- [ ] Named Attribute
+- [ ] Scene Time (Implemented)
+- [ ] Is Viewport
+
+### Material
+- [ ] Set Material
+- [ ] Replace Material
+- [ ] Material Selection
+
+### Mesh
+- [x] Extrude Mesh
+    - [x] Logic: Region Extrusion (Faces)
+    - [x] Linin: `mesh.extrude()`
+    - [x] Functional Tests: Cube Extrusion
+- [x] Scale Elements
+    - [x] Logic: Individual Face Scaling (Split)
+    - [x] Linin: `mesh.scale_elements()`
+    - [x] Functional Tests: Cube Face Split
+- [ ] Flip Faces
+- [ ] Set Shade Smooth
+- [x] Subdivide Mesh
+    - [x] Logic: Linear Quad Subdivision
+    - [x] Linin: `mesh.subdivide()`
+    - [x] Functional Tests: Cube Level 1/2
+- [x] Triangulate
+    - [x] Logic: Fan Triangulation
+    - [x] Linin: `mesh.triangulate()`
+    - [x] Functional Tests: Cube -> 12 tris
+
+### Point
+- [ ] Set Point Radius
+- [ ] Points to Volume
+- [ ] Volume to Points
+
+### Utilities
+- [ ] Random Value
+- [ ] Switch
+- [ ] Map Range
+- [ ] Float Curve
+- [ ] Boolean Math (Implemented)
+- [ ] Compare (Implemented)
+
+### Volume
+- [ ] Density to Points
+- [ ] Mesh to Volume

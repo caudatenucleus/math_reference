@@ -50,6 +50,12 @@ Complete implementation of Blender's Geometry Nodes system in Flutter.
 
 ---
 
+## Integration: Viewport Sync ✅
+- **Transform Gizmo**: Dragging gizmo handles updates `TransformNode` sockets in real-time.
+- **Node Updates**: Changing `TransformNode` values updates the 3D viewport.
+
+---
+
 ## Git Commits
 | Hash | Description |
 |------|-------------|

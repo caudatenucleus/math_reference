@@ -299,10 +299,54 @@ class WorkbenchLayout extends StatelessWidget {
   }
 
   Widget _buildBottomOverlay(BuildContext context, WorkbenchController wb) {
-    // Current design uses side panels for all tools.
-    // If we need a dedicated bottom panel (full width) later, we can assign specific tools to it.
-    // For now, leftBottomLower and rightBottomLower are handled in the side overlays.
-    return const SizedBox.shrink();
+    // We can use leftBottomLower, rightBottomLower, or a new 'bottom' concept for full width.
+    // Let's use leftBottomUpper as a "Bottom Panel" if the controller interprets it that way,
+    // or just check specific tools.
+    // Actually, let's treat 'leftBottomUpper' and 'rightBottomUpper' as bottom-docked if we want to stick to the enum.
+    // BUT, the enum has rigid positions.
+    // Let's just say: Tools in 'leftBottomUpper' are rendered in a full-width bottom panel for now
+    // to support the user's request for a "Bottom Node Editor".
+
+    // Better: Add a new WorkbenchPosition if possible, but let's stick to existing.
+    // Let's assume 'leftBottomUpper' is the designated "Bottom Panel" slot for this specific layout override.
+    // Wait, the existing `_buildLeftContent` uses `leftBottomUpper`.
+    // We should probably rely on `leftBottomLower` which is currently unused in the left overlay?
+    // No, `_buildLeftContent` checks `ltUpper`, `ltLower`, `lbUpper`. It does NOT check `lbLower`.
+
+    // So `leftBottomLower` is free! Let's use it for the full-width bottom panel.
+
+    final bottomTool = wb.getActiveTool(WorkbenchPosition.leftBottomLower);
+    if (bottomTool == null) return const SizedBox.shrink();
+
+    final height = wb.panelProportions['bottom'] ?? 300.0;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Resize Handle
+        _buildResizeHandle(context, wb, 'bottom', isHorizontal: false),
+        // Panel Content
+        ClipRect(
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+            child: Container(
+              height: height,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E1F22).withValues(alpha: 0.7),
+                border: Border(
+                  top: BorderSide(
+                    color: Colors.white.withValues(alpha: 0.1),
+                    width: 1,
+                  ),
+                ),
+              ),
+              child: ToolPanelContainer(tool: bottomTool),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 

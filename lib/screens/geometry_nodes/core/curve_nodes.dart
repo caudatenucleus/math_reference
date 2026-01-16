@@ -282,3 +282,66 @@ class CurveToMeshNode extends GeometryNode {
     );
   }
 }
+
+/// Resamples a curve to a specific count of points.
+/// Currently supports Count mode.
+class ResampleCurveNode extends GeometryNode {
+  ResampleCurveNode()
+    : super(
+        id: 'resample_curve_${DateTime.now().millisecondsSinceEpoch}',
+        name: 'Resample Curve',
+        inputs: [
+          NodeSocket(
+            id: 'curve',
+            name: 'Curve',
+            type: SocketType.geometry,
+            isInput: true,
+          ),
+          NodeSocket(
+            id: 'count',
+            name: 'Count',
+            type: SocketType.integer,
+            isInput: true,
+            value: 10,
+          ),
+        ],
+        outputs: [
+          NodeSocket(
+            id: 'curve',
+            name: 'Curve',
+            type: SocketType.geometry,
+            isInput: false,
+          ),
+        ],
+      );
+
+  @override
+  Future<dynamic> execute(
+    Map<String, dynamic> inputs,
+    EvaluationContext context,
+  ) async {
+    final GeoCurve? inputCurve = inputs['curve'] as GeoCurve?;
+    final count = (inputs['count'] as num?)?.toInt() ?? 10;
+
+    if (inputCurve == null || count < 2) {
+      return inputCurve;
+    }
+
+    // MVP Implementation:
+    // If input is 2 points (Line), return 'count' points lerped.
+    if (inputCurve.count == 2) {
+         final start = inputCurve.controlPoints[0];
+         final end = inputCurve.controlPoints[1];
+         final newPoints = <Vector3>[];
+         for (int i = 0; i < count; i++) {
+             final t = i / (count - 1);
+             final p = Vector3.zero()..setFrom(start * (1 - t) + end * t);
+             newPoints.add(p);
+         }
+         return GeoCurve(controlPoints: newPoints, type: CurveType.poly);
+    }
+
+    // Fallback: Return original
+    return inputCurve;
+  }
+}

@@ -230,7 +230,9 @@ class GpuRenderer {
   }
 
   Future<dynamic> _evaluateNode(GeometryNode node, NodeTree tree) async {
+    // print('Evaluating Node: ${node.name} (${node.id})');
     final Map<String, dynamic> computedInputs = {};
+
     for (var socket in node.inputs) {
       try {
         final link = tree.links.firstWhere(
@@ -242,11 +244,23 @@ class GpuRenderer {
           computedInputs[socket.id] = sourceResult;
         }
       } catch (e) {
+        // Not connected
         if (socket.value != null) {
+          // print('  - Input ${socket.name}: Using socket constant: ${socket.value}');
           computedInputs[socket.id] = socket.value;
+        } else {
+          // print('  - Input ${socket.name}: NULL value');
         }
       }
     }
+
+    // Debug specific node types
+    if (node.name == 'Cube') {
+      print(
+        '[Debug] Executing Cube: SizeX=${computedInputs['size_x']} Y=${computedInputs['size_y']} Z=${computedInputs['size_z']}',
+      );
+    }
+
     return node.execute(computedInputs, EvaluationContext(tree: tree));
   }
 }
