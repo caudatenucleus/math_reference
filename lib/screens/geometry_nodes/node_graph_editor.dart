@@ -195,6 +195,23 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
     );
   }
 
+  /// Delete all selected nodes using RemoveNodeCommand
+  void _deleteSelectedNodes() {
+    final nodeTree = widget.tree ?? context.read<NodeTree>();
+    final selectionManager = context.read<SelectionManager>();
+
+    final selectedIds = selectionManager.selectedIds.toList();
+    if (selectedIds.isEmpty) return;
+
+    // Delete each selected node
+    for (final nodeId in selectedIds) {
+      _undoManager.execute(RemoveNodeCommand(nodeTree, nodeId));
+    }
+
+    // Clear selection after deletion
+    selectionManager.clear();
+  }
+
   Future<void> _saveGraph() async {
     final nodeTree = widget.tree ?? context.read<NodeTree>();
     final json = nodeTree.toJson();
@@ -377,6 +394,11 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
               ): _RedoIntent(),
               const SingleActivator(LogicalKeyboardKey.keyY, control: true):
                   _RedoIntent(),
+              // Node deletion shortcuts
+              const SingleActivator(LogicalKeyboardKey.keyX):
+                  const _DeleteNodeIntent(),
+              const SingleActivator(LogicalKeyboardKey.delete):
+                  const _DeleteNodeIntent(),
             },
             actions: {
               _ShowSearchIntent: CallbackAction<_ShowSearchIntent>(
@@ -387,6 +409,9 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
               ),
               _RedoIntent: CallbackAction<_RedoIntent>(
                 onInvoke: (_) => _undoManager.redo(),
+              ),
+              _DeleteNodeIntent: CallbackAction<_DeleteNodeIntent>(
+                onInvoke: (_) => _deleteSelectedNodes(),
               ),
             },
             child: Container(
@@ -1956,6 +1981,10 @@ class _ShowSearchIntent extends Intent {
 
 class _UndoIntent extends Intent {
   const _UndoIntent();
+}
+
+class _DeleteNodeIntent extends Intent {
+  const _DeleteNodeIntent();
 }
 
 class _RedoIntent extends Intent {}
