@@ -6,42 +6,52 @@ Complete implementation of Blender's Geometry Nodes system in Flutter.
 ---
 
 ## Section 0: Graph Editor ✅
-| Feature | Implementation | Commit |
-|---------|---------------|--------|
-| Node Selection | `onTapDown` + `IgnorePointer` | 5d821f6 |
-| Type Mismatch | `_areTypesCompatible()` | 4b8b14a |
-| Deletion | X/Del keys + `RemoveNodeCommand` | 482d49d |
-| Duplication | Shift-D + `NodeRegistry.create()` | f9dafa6 |
+| Feature | Implementation |
+|---------|---------------|
+| Node Selection | `onTapDown` + `IgnorePointer` |
+| Type Mismatch | `_areTypesCompatible()` |
+| Deletion | X/Del + `RemoveNodeCommand` |
+| Duplication | Shift-D + `NodeRegistry.create()` |
 
 ---
 
 ## Section 1: Mesh Primitives ✅
-| Node | Factory | Parameters |
-|------|---------|------------|
-| CubeNode | `GeoMesh.cubeWithSize()` | Size X/Y/Z |
-| UVSphereNode | `GeoMesh.uvSphere()` | Segments, Rings, Radius |
-| PlaneNode | `GeoMesh.grid()` | Size X/Y, Verts X/Y |
-| CylinderNode | `GeoMesh.cylinder()` | Vertices, Radius, Depth |
-| ConeNode | `GeoMesh.cone()` | RadiusTop/Bottom, Depth |
-| TorusNode | `GeoMesh.torus()` | Major/Minor Segments/Radius |
+| Node | Factory |
+|------|---------|
+| CubeNode | `GeoMesh.cubeWithSize()` |
+| UVSphereNode | `GeoMesh.uvSphere()` |
+| PlaneNode | `GeoMesh.grid()` |
+| CylinderNode | `GeoMesh.cylinder()` |
+| ConeNode | `GeoMesh.cone()` |
+| TorusNode | `GeoMesh.torus()` |
 
 ---
 
 ## Section 2: Math Operations ✅
-### MathNode - 24 Operations
-Add, Mul, Sub, Div, Min, Max, Power, Modulo, Sqrt, Abs, Sin, Cos, Tan, Asin, Acos, Atan, Atan2, Floor, Ceil, Round, Frac, LessThan, GreaterThan, Compare
-
-### VectorMathNode - 12 Operations
-Add, Sub, Mul, Div, Cross, Dot, Normalize, Length, Distance, Scale, Reflect, Project
+- **MathNode**: 24 ops (Add, Mul, Sin, Cos, Power, Sqrt...)
+- **VectorMathNode**: 12 ops (Cross, Dot, Normalize...)
+- **CombineXYZNode**: Floats → Vector3
 
 ---
 
-## Git Commits Summary
+## Section 3: Instances ✅
+- **DistributePointsOnFacesNode**: Random/Poisson on mesh
+- **RandomPointsNode**: Points in bounding box
+- **InstanceOnPointsNode**: Place geometry on points (T*R*S)
+- **RealizeInstancesNode**: Bake to single mesh
+- **JoinGeometryNode**: Combine meshes/points
+
+---
+
+## Git Commits
 | Hash | Description |
 |------|-------------|
-| f8cf3a7 | MathNode + VectorMathNode expanded |
-| c6d0de9 | ConeNode + TorusNode geometry |
-| 87388da | CylinderNode geometry |
-| 7ff56e6 | PlaneNode using GeoMesh.grid() |
-| a46f6e0 | UVSphereNode spherical geometry |
-| f9dafa6 → 5d821f6 | Section 0 editor interactions |
+| f8cf3a7 | MathNode + VectorMathNode |
+| c6d0de9 | ConeNode + TorusNode |
+| 87388da | CylinderNode |
+| 7ff56e6 | PlaneNode |
+| a46f6e0 | UVSphereNode |
+| f9dafa6 | Shift-D duplication |
+| 482d49d | X/Del deletion |
+| 4b8b14a | Type compatibility |
+| 5d821f6 | Selection test passes |

@@ -1,30 +1,26 @@
 # Task Checklist
 
 ## 🎯 Current Focus
-**Section 2: Math Operations** - COMPLETE ✅
+**All Core Sections COMPLETE** ✅
 
 ---
 
 ## Section 0: Graph Editor ✅ COMPLETE
-## Section 1: Mesh Primitives ✅ COMPLETE
-
----
-
+## Section 1: Mesh Primitives ✅ COMPLETE  
 ## Section 2: Math Operations ✅ COMPLETE
-- [x] **MathNode** - 24 operations:
-    - Add, Mul, Sub, Div, Min, Max
-    - Power, Modulo, Sqrt, Abs
-    - Sin, Cos, Tan, Asin, Acos, Atan, Atan2
-    - Floor, Ceil, Round, Frac
-    - LessThan, GreaterThan, Compare
-- [x] **VectorMathNode** - 12 operations:
-    - Add, Sub, Mul, Div
-    - Cross, Dot, Normalize, Length, Distance
-    - Scale, Reflect, Project
-- [x] **CombineXYZ** - Already implemented
+## Section 3: Instances ✅ COMPLETE
+
+- [x] **InstanceOnPointsNode** - T*R*S transforms, GeoInstances
+- [x] **RealizeInstancesNode** - Merge to single GeoMesh
+- [x] **JoinGeometryNode** - Combine multiple geometries
+- [x] **DistributePointsOnFacesNode** - Random/Poisson modes
+- [x] **RandomPointsNode** - Points in bounding box
 
 ---
 
-## Section 3: Instances [NEXT]
-- [ ] InstanceOnPointsNode
-- [ ] RealizeInstancesNode
+## Summary
+All core Geometry Nodes categories implemented:
+- 6 Mesh Primitives (Cube, Sphere, Plane, Cylinder, Cone, Torus)
+- 24 Math operations (Add, Sin, Cos, Power...)
+- 12 Vector operations (Cross, Dot, Normalize...)
+- Full instancing pipeline (Points → Instances → Mesh)
