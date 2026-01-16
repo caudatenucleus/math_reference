@@ -293,7 +293,10 @@ class CylinderNode extends GeometryNode {
     Map<String, dynamic> inputs,
     EvaluationContext context,
   ) async {
-    return GeoMesh.cube();
+    final vertices = (inputs['vertices'] as num?)?.toInt() ?? 32;
+    final radius = (inputs['radius'] as num?)?.toDouble() ?? 1.0;
+    final depth = (inputs['depth'] as num?)?.toDouble() ?? 2.0;
+    return GeoMesh.cylinder(vertices: vertices, radius: radius, depth: depth);
   }
 }
 

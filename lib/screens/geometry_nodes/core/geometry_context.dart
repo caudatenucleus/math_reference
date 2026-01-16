@@ -348,6 +348,76 @@ class GeoMesh {
       faces: faces,
     );
   }
+
+  /// Creates a cylinder mesh with top and bottom caps.
+  factory GeoMesh.cylinder({
+    int vertices = 32,
+    double radius = 1.0,
+    double depth = 2.0,
+  }) {
+    final vertList = <double>[];
+    final colorList = <int>[];
+    final faces = <GeoFace>[];
+    final halfDepth = depth / 2.0;
+
+    // Top center vertex (index 0)
+    vertList.addAll([0.0, halfDepth, 0.0]);
+    colorList.add(0xFFFF5500);
+
+    // Top ring vertices (indices 1 to vertices)
+    for (int i = 0; i < vertices; i++) {
+      final theta = 2 * pi * i / vertices;
+      final x = radius * cos(theta);
+      final z = radius * sin(theta);
+      vertList.addAll([x, halfDepth, z]);
+      colorList.add(0xFFFF5500);
+    }
+
+    // Bottom center vertex (index vertices + 1)
+    final bottomCenterIdx = vertices + 1;
+    vertList.addAll([0.0, -halfDepth, 0.0]);
+    colorList.add(0xFFFF5500);
+
+    // Bottom ring vertices (indices vertices + 2 to 2*vertices + 1)
+    for (int i = 0; i < vertices; i++) {
+      final theta = 2 * pi * i / vertices;
+      final x = radius * cos(theta);
+      final z = radius * sin(theta);
+      vertList.addAll([x, -halfDepth, z]);
+      colorList.add(0xFFFF5500);
+    }
+
+    // Top cap faces (triangles from center to ring)
+    for (int i = 0; i < vertices; i++) {
+      final next = (i + 1) % vertices;
+      faces.add(GeoFace([0, 1 + next, 1 + i]));
+    }
+
+    // Bottom cap faces (triangles from center to ring, reversed winding)
+    final bottomRingStart = bottomCenterIdx + 1;
+    for (int i = 0; i < vertices; i++) {
+      final next = (i + 1) % vertices;
+      faces.add(
+        GeoFace([bottomCenterIdx, bottomRingStart + i, bottomRingStart + next]),
+      );
+    }
+
+    // Side faces (quads connecting top and bottom rings)
+    for (int i = 0; i < vertices; i++) {
+      final next = (i + 1) % vertices;
+      final topCurr = 1 + i;
+      final topNext = 1 + next;
+      final botCurr = bottomRingStart + i;
+      final botNext = bottomRingStart + next;
+      faces.add(GeoFace([topCurr, topNext, botNext, botCurr]));
+    }
+
+    return GeoMesh(
+      vertices: Float32List.fromList(vertList),
+      colors: Int32List.fromList(colorList),
+      faces: faces,
+    );
+  }
 }
 
 /// A socket represents an input or output point on a node.

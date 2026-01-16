@@ -1,7 +1,7 @@
 # Task Checklist
 
 ## 🎯 Current Focus
-**Section 1: Mesh Primitives** - Starting UVSphereNode
+**Section 1: Mesh Primitives** - CylinderNode next
 
 ---
 
@@ -15,20 +15,19 @@
 ---
 
 ## Section 1: Mesh Primitives [IN PROGRESS]
-- [x] CubeNode - Size X/Y/Z inputs added
-- [x] **UVSphereNode** ✅ COMPLETE
-    - [x] Proper spherical geometry
-    - [x] Inputs: Segments, Rings, Radius
-    - [ ] UV coordinates (deferred)
-- [/] **PlaneNode** ← ACTIVE
-    - [ ] Subdivided grid
-    - [ ] Size X/Y, Verts X/Y inputs
-- [ ] CylinderNode
-- [ ] ConeNode / TorusNode
+- [x] CubeNode - Size X/Y/Z inputs
+- [x] UVSphereNode ✅ - Spherical coords, segments/rings/radius
+- [x] PlaneNode ✅ - GeoMesh.grid() with sizeX/Y, vertsX/Y
+- [/] **CylinderNode** ← ACTIVE
+    - [ ] Cylindrical geometry
+    - [ ] Inputs: Vertices, Radius, Depth
+    - [ ] Top/Bottom caps
+- [ ] ConeNode
+- [ ] TorusNode
 
 ---
 
 ## Deferred Items
 - [ ] Box Select
 - [ ] G-key modal movement
-- [ ] Frame Selected / View All
+- [ ] UV coordinates for all primitives
