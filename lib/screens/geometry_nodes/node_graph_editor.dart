@@ -212,6 +212,40 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
     selectionManager.clear();
   }
 
+  /// Duplicate all selected nodes with offset positions
+  void _duplicateSelectedNodes() {
+    final nodeTree = widget.tree ?? context.read<NodeTree>();
+    final selectionManager = context.read<SelectionManager>();
+
+    final selectedIds = selectionManager.selectedIds.toList();
+    if (selectedIds.isEmpty) return;
+
+    selectionManager.clear();
+
+    // Duplicate each selected node
+    for (final nodeId in selectedIds) {
+      final originalNode = nodeTree.nodes[nodeId];
+      if (originalNode == null) continue;
+
+      // Create new node of same type using NodeRegistry
+      final typeString = originalNode.runtimeType.toString();
+      final newNode = NodeRegistry.create(typeString);
+      if (newNode == null) continue;
+
+      // Copy state from original (position, socket values)
+      final json = originalNode.toJson();
+      newNode.restoreState(json);
+
+      // Offset position so duplicate is visible
+      newNode.position = originalNode.position + const Offset(50, 50);
+
+      _undoManager.execute(AddNodeCommand(nodeTree, newNode));
+
+      // Select the new duplicate
+      selectionManager.select(newNode.id, clearOthers: false);
+    }
+  }
+
   Future<void> _saveGraph() async {
     final nodeTree = widget.tree ?? context.read<NodeTree>();
     final json = nodeTree.toJson();
@@ -399,6 +433,9 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
                   const _DeleteNodeIntent(),
               const SingleActivator(LogicalKeyboardKey.delete):
                   const _DeleteNodeIntent(),
+              // Node duplication shortcut
+              const SingleActivator(LogicalKeyboardKey.keyD, shift: true):
+                  const _DuplicateNodeIntent(),
             },
             actions: {
               _ShowSearchIntent: CallbackAction<_ShowSearchIntent>(
@@ -412,6 +449,9 @@ class _NodeGraphEditorState extends State<NodeGraphEditor> {
               ),
               _DeleteNodeIntent: CallbackAction<_DeleteNodeIntent>(
                 onInvoke: (_) => _deleteSelectedNodes(),
+              ),
+              _DuplicateNodeIntent: CallbackAction<_DuplicateNodeIntent>(
+                onInvoke: (_) => _duplicateSelectedNodes(),
               ),
             },
             child: Container(
@@ -1985,6 +2025,10 @@ class _UndoIntent extends Intent {
 
 class _DeleteNodeIntent extends Intent {
   const _DeleteNodeIntent();
+}
+
+class _DuplicateNodeIntent extends Intent {
+  const _DuplicateNodeIntent();
 }
 
 class _RedoIntent extends Intent {}
