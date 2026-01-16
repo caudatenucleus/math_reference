@@ -12,10 +12,11 @@ For each node, we track Implementation, Functional Testing, and Synchronization 
 ---
 
 ## 🎯 Current Focus
-> **Section 0: Graph Editor Interactions**
+> **Section 2: Math Operations**
 > - Status: **COMPLETE ✅**
-> - All core features implemented and tested
-> - Next: Section 1 Mesh Primitives (UVSphere, Plane)
+> - MathNode: 24 operations (Add, Mul, Power, Sin, Cos...)
+> - VectorMathNode: 12 operations (Cross, Dot, Normalize...)
+> - Next: Section 3 Instances
 
 ---
 

@@ -16,8 +16,6 @@ Complete implementation of Blender's Geometry Nodes system in Flutter.
 ---
 
 ## Section 1: Mesh Primitives ✅
-All primitives now generate proper geometry instead of cube stubs.
-
 | Node | Factory | Parameters |
 |------|---------|------------|
 | CubeNode | `GeoMesh.cubeWithSize()` | Size X/Y/Z |
@@ -27,20 +25,23 @@ All primitives now generate proper geometry instead of cube stubs.
 | ConeNode | `GeoMesh.cone()` | RadiusTop/Bottom, Depth |
 | TorusNode | `GeoMesh.torus()` | Major/Minor Segments/Radius |
 
-### Key Changes
-- Added `dart:math` import for trigonometric functions
-- Each factory generates proper vertex positions and face indices
-- All primitives support parameterized dimensions
+---
 
-### Commits
-- `a46f6e0` - UVSphereNode with spherical geometry
-- `7ff56e6` - PlaneNode using GeoMesh.grid()
-- `87388da` - CylinderNode with top/bottom caps
-- `c6d0de9` - ConeNode (truncated) + TorusNode (parametric)
+## Section 2: Math Operations ✅
+### MathNode - 24 Operations
+Add, Mul, Sub, Div, Min, Max, Power, Modulo, Sqrt, Abs, Sin, Cos, Tan, Asin, Acos, Atan, Atan2, Floor, Ceil, Round, Frac, LessThan, GreaterThan, Compare
+
+### VectorMathNode - 12 Operations
+Add, Sub, Mul, Div, Cross, Dot, Normalize, Length, Distance, Scale, Reflect, Project
 
 ---
 
-## Next: Section 2 - Math Operations
-- MathNode (Add, Sub, Mul, Div, Power, Sin, Cos...)
-- VectorMathNode (Cross, Dot, Normalize...)
-- CombineXYZ / SeparateXYZ
+## Git Commits Summary
+| Hash | Description |
+|------|-------------|
+| f8cf3a7 | MathNode + VectorMathNode expanded |
+| c6d0de9 | ConeNode + TorusNode geometry |
+| 87388da | CylinderNode geometry |
+| 7ff56e6 | PlaneNode using GeoMesh.grid() |
+| a46f6e0 | UVSphereNode spherical geometry |
+| f9dafa6 → 5d821f6 | Section 0 editor interactions |
