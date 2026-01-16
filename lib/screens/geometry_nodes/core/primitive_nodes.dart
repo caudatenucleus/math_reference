@@ -349,7 +349,11 @@ class ConeNode extends GeometryNode {
     Map<String, dynamic> inputs,
     EvaluationContext context,
   ) async {
-    return GeoMesh.cube();
+    final vertices = (inputs['vertices'] as num?)?.toInt() ?? 32;
+    final radiusTop = (inputs['radius_top'] as num?)?.toDouble() ?? 0.0;
+    final radiusBottom = (inputs['radius_bottom'] as num?)?.toDouble() ?? 1.0;
+    final depth = (inputs['depth'] as num?)?.toDouble() ?? 2.0;
+    return GeoMesh.cone(vertices: vertices, radiusTop: radiusTop, radiusBottom: radiusBottom, depth: depth);
   }
 }
 
@@ -402,7 +406,11 @@ class TorusNode extends GeometryNode {
     Map<String, dynamic> inputs,
     EvaluationContext context,
   ) async {
-    return GeoMesh.cube();
+    final majorSegments = (inputs['major_segments'] as num?)?.toInt() ?? 48;
+    final minorSegments = (inputs['minor_segments'] as num?)?.toInt() ?? 12;
+    final majorRadius = (inputs['major_radius'] as num?)?.toDouble() ?? 1.0;
+    final minorRadius = (inputs['minor_radius'] as num?)?.toDouble() ?? 0.25;
+    return GeoMesh.torus(majorSegments: majorSegments, minorSegments: minorSegments, majorRadius: majorRadius, minorRadius: minorRadius);
   }
 }
 

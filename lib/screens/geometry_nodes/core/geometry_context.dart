@@ -418,6 +418,139 @@ class GeoMesh {
       faces: faces,
     );
   }
+
+  /// Creates a cone mesh (can be truncated with radiusTop > 0).
+  factory GeoMesh.cone({
+    int vertices = 32,
+    double radiusTop = 0.0,
+    double radiusBottom = 1.0,
+    double depth = 2.0,
+  }) {
+    final vertList = <double>[];
+    final colorList = <int>[];
+    final faces = <GeoFace>[];
+    final halfDepth = depth / 2.0;
+
+    // Top: point if radiusTop == 0, else ring
+    if (radiusTop == 0) {
+      // Single apex vertex
+      vertList.addAll([0.0, halfDepth, 0.0]);
+      colorList.add(0xFFFF5500);
+    } else {
+      // Top center + ring
+      vertList.addAll([0.0, halfDepth, 0.0]);
+      colorList.add(0xFFFF5500);
+      for (int i = 0; i < vertices; i++) {
+        final theta = 2 * pi * i / vertices;
+        vertList.addAll([
+          radiusTop * cos(theta),
+          halfDepth,
+          radiusTop * sin(theta),
+        ]);
+        colorList.add(0xFFFF5500);
+      }
+    }
+
+    // Bottom center + ring
+    final bottomCenterIdx = vertList.length ~/ 3;
+    vertList.addAll([0.0, -halfDepth, 0.0]);
+    colorList.add(0xFFFF5500);
+    final bottomRingStart = vertList.length ~/ 3;
+    for (int i = 0; i < vertices; i++) {
+      final theta = 2 * pi * i / vertices;
+      vertList.addAll([
+        radiusBottom * cos(theta),
+        -halfDepth,
+        radiusBottom * sin(theta),
+      ]);
+      colorList.add(0xFFFF5500);
+    }
+
+    // Side faces
+    if (radiusTop == 0) {
+      // Apex to bottom ring (triangles)
+      for (int i = 0; i < vertices; i++) {
+        final next = (i + 1) % vertices;
+        faces.add(GeoFace([0, bottomRingStart + next, bottomRingStart + i]));
+      }
+    } else {
+      // Top ring to bottom ring (quads)
+      for (int i = 0; i < vertices; i++) {
+        final next = (i + 1) % vertices;
+        faces.add(
+          GeoFace([
+            1 + i,
+            1 + next,
+            bottomRingStart + next,
+            bottomRingStart + i,
+          ]),
+        );
+      }
+      // Top cap
+      for (int i = 0; i < vertices; i++) {
+        final next = (i + 1) % vertices;
+        faces.add(GeoFace([0, 1 + next, 1 + i]));
+      }
+    }
+
+    // Bottom cap
+    for (int i = 0; i < vertices; i++) {
+      final next = (i + 1) % vertices;
+      faces.add(
+        GeoFace([bottomCenterIdx, bottomRingStart + i, bottomRingStart + next]),
+      );
+    }
+
+    return GeoMesh(
+      vertices: Float32List.fromList(vertList),
+      colors: Int32List.fromList(colorList),
+      faces: faces,
+    );
+  }
+
+  /// Creates a torus mesh (donut shape).
+  factory GeoMesh.torus({
+    int majorSegments = 48,
+    int minorSegments = 12,
+    double majorRadius = 1.0,
+    double minorRadius = 0.25,
+  }) {
+    final vertList = <double>[];
+    final colorList = <int>[];
+    final faces = <GeoFace>[];
+
+    // Generate vertices using parametric equations
+    for (int i = 0; i < majorSegments; i++) {
+      final u = 2 * pi * i / majorSegments;
+      for (int j = 0; j < minorSegments; j++) {
+        final v = 2 * pi * j / minorSegments;
+        final x = (majorRadius + minorRadius * cos(v)) * cos(u);
+        final y = minorRadius * sin(v);
+        final z = (majorRadius + minorRadius * cos(v)) * sin(u);
+        vertList.addAll([x, y, z]);
+        colorList.add(0xFFFF5500);
+      }
+    }
+
+    // Generate quad faces
+    for (int i = 0; i < majorSegments; i++) {
+      final nextI = (i + 1) % majorSegments;
+      for (int j = 0; j < minorSegments; j++) {
+        final nextJ = (j + 1) % minorSegments;
+        final v0 = i * minorSegments + j;
+        final v1 = i * minorSegments + nextJ;
+        final v2 = nextI * minorSegments + nextJ;
+        final v3 = nextI * minorSegments + j;
+        faces.add(GeoFace([v0, v1, v2, v3]));
+      }
+    }
+
+    return GeoMesh(
+      vertices: Float32List.fromList(vertList),
+      colors: Int32List.fromList(colorList),
+      faces: faces,
+    );
+  }
 }
 
 /// A socket represents an input or output point on a node.
